@@ -1,0 +1,46 @@
+.class public final Landroidx/media3/exoplayer/audio/AudioSink$ConfigurationException;
+.super Ljava/lang/Exception;
+.source "AudioSink.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/media3/exoplayer/audio/AudioSink;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "ConfigurationException"
+.end annotation
+
+
+# instance fields
+.field public final a:Landroidx/media3/common/m0;
+
+
+# direct methods
+.method public constructor <init>(Ljava/lang/String;Landroidx/media3/common/m0;)V
+    .locals 0
+
+    .prologue
+    .line 3
+    invoke-direct {p0, p1}, Ljava/lang/Exception;-><init>(Ljava/lang/String;)V
+
+    .line 4
+    iput-object p2, p0, Landroidx/media3/exoplayer/audio/AudioSink$ConfigurationException;->a:Landroidx/media3/common/m0;
+
+    return-void
+.end method
+
+.method public constructor <init>(Ljava/lang/Throwable;Landroidx/media3/common/m0;)V
+    .locals 0
+
+    .prologue
+    .line 1
+    invoke-direct {p0, p1}, Ljava/lang/Exception;-><init>(Ljava/lang/Throwable;)V
+
+    .line 2
+    iput-object p2, p0, Landroidx/media3/exoplayer/audio/AudioSink$ConfigurationException;->a:Landroidx/media3/common/m0;
+
+    return-void
+.end method

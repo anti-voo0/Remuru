@@ -1,0 +1,45 @@
+package org.webrtc;
+
+import android.media.MediaCodecInfo;
+import org.webrtc.EglBase;
+
+/* JADX INFO: loaded from: classes8.dex */
+public class HardwareVideoDecoderFactory extends MediaCodecVideoDecoderFactory {
+    private static final Predicate<MediaCodecInfo> defaultAllowedPredicate = new Predicate<MediaCodecInfo>() { // from class: org.webrtc.HardwareVideoDecoderFactory.1
+        @Override // org.webrtc.Predicate
+        public boolean test(MediaCodecInfo mediaCodecInfo) {
+            return MediaCodecUtils.isHardwareAccelerated(mediaCodecInfo);
+        }
+    };
+
+    @Deprecated
+    public HardwareVideoDecoderFactory() {
+        this(null);
+    }
+
+    @Override // org.webrtc.MediaCodecVideoDecoderFactory, org.webrtc.VideoDecoderFactory
+    @androidx.annotation.q0
+    public /* bridge */ /* synthetic */ VideoDecoder createDecoder(VideoCodecInfo videoCodecInfo) {
+        return super.createDecoder(videoCodecInfo);
+    }
+
+    @Override // org.webrtc.MediaCodecVideoDecoderFactory, org.webrtc.VideoDecoderFactory
+    public /* bridge */ /* synthetic */ VideoCodecInfo[] getSupportedCodecs() {
+        return super.getSupportedCodecs();
+    }
+
+    public HardwareVideoDecoderFactory(@androidx.annotation.q0 EglBase.Context context) {
+        this(context, null);
+    }
+
+    /* JADX WARN: Illegal instructions before constructor call */
+    public HardwareVideoDecoderFactory(@androidx.annotation.q0 EglBase.Context context, @androidx.annotation.q0 Predicate<MediaCodecInfo> predicate) {
+        Predicate<MediaCodecInfo> predicateAnd;
+        if (predicate == null) {
+            predicateAnd = defaultAllowedPredicate;
+        } else {
+            predicateAnd = predicate.and(defaultAllowedPredicate);
+        }
+        super(context, predicateAnd);
+    }
+}

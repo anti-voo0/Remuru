@@ -1,0 +1,12 @@
+package com.google.crypto.tink;
+
+import com.google.crypto.tink.internal.k0;
+
+/* JADX INFO: compiled from: R8$$SyntheticClass */
+/* JADX INFO: loaded from: classes5.dex */
+public final /* synthetic */ class u implements k0.b {
+    @Override // com.google.crypto.tink.internal.k0.b
+    public final Object a(x0 x0Var) {
+        return p0.g((com.google.crypto.tink.mac.a) x0Var);
+    }
+}

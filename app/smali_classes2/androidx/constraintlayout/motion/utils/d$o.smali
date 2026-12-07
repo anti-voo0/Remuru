@@ -1,0 +1,46 @@
+.class Landroidx/constraintlayout/motion/utils/d$o;
+.super Landroidx/constraintlayout/motion/utils/d;
+.source "ViewSpline.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/constraintlayout/motion/utils/d;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x8
+    name = "o"
+.end annotation
+
+
+# direct methods
+.method constructor <init>()V
+    .locals 0
+
+    .prologue
+    .line 1
+    invoke-direct {p0}, Landroidx/constraintlayout/motion/utils/d;-><init>()V
+
+    .line 4
+    return-void
+.end method
+
+
+# virtual methods
+.method public m(Landroid/view/View;F)V
+    .locals 0
+
+    .prologue
+    .line 1
+    invoke-virtual {p0, p2}, Landroidx/constraintlayout/core/motion/utils/o;->a(F)F
+
+    .line 4
+    move-result p2
+
+    .line 5
+    invoke-virtual {p1, p2}, Landroid/view/View;->setTranslationZ(F)V
+
+    .line 8
+    return-void
+.end method

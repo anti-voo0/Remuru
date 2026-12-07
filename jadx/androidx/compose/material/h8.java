@@ -1,0 +1,100 @@
+package androidx.compose.material;
+
+import androidx.compose.ui.g0;
+import androidx.compose.ui.layout.t2;
+import kotlin.Metadata;
+import kotlin.Pair;
+import kotlin.Unit;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.functions.Function2;
+import kotlin.jvm.internal.SourceDebugExtension;
+import kotlin.math.MathKt;
+
+/* JADX INFO: compiled from: AnchoredDraggable.kt */
+/* JADX INFO: loaded from: classes.dex */
+@Metadata(d1 = {"\u0000^\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0014\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0002\u0018\u0000*\u0004\b\u0000\u0010\u00012\u00020\u00022\u00020\u0003Bg\u0012\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u00028\u00000\u0004\u0012H\u0010\u000f\u001aD\u0012\u0013\u0012\u00110\u0007¢\u0006\f\b\b\u0012\b\b\t\u0012\u0004\b\b(\n\u0012\u0013\u0012\u00110\u000b¢\u0006\f\b\b\u0012\b\b\t\u0012\u0004\b\b(\f\u0012\u0016\u0012\u0014\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00000\u000e\u0012\u0004\u0012\u00028\u00000\r0\u0006\u0012\u0006\u0010\u0011\u001a\u00020\u0010¢\u0006\u0004\b\u0012\u0010\u0013J\u000f\u0010\u0015\u001a\u00020\u0014H\u0016¢\u0006\u0004\b\u0015\u0010\u0016J#\u0010\u001b\u001a\u00020\u001a*\u00020\u00172\u0006\u0010\u0019\u001a\u00020\u00182\u0006\u0010\f\u001a\u00020\u000bH\u0016¢\u0006\u0004\b\u001b\u0010\u001cR(\u0010\u0005\u001a\b\u0012\u0004\u0012\u00028\u00000\u00048\u0006@\u0006X\u0086\u000e¢\u0006\u0012\n\u0004\b\u001d\u0010\u001e\u001a\u0004\b\u001f\u0010 \"\u0004\b!\u0010\"Rd\u0010\u000f\u001aD\u0012\u0013\u0012\u00110\u0007¢\u0006\f\b\b\u0012\b\b\t\u0012\u0004\b\b(\n\u0012\u0013\u0012\u00110\u000b¢\u0006\f\b\b\u0012\b\b\t\u0012\u0004\b\b(\f\u0012\u0016\u0012\u0014\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00000\u000e\u0012\u0004\u0012\u00028\u00000\r0\u00068\u0006@\u0006X\u0086\u000e¢\u0006\u0012\n\u0004\b#\u0010$\u001a\u0004\b%\u0010&\"\u0004\b'\u0010(R\"\u0010\u0011\u001a\u00020\u00108\u0006@\u0006X\u0086\u000e¢\u0006\u0012\n\u0004\b)\u0010*\u001a\u0004\b+\u0010,\"\u0004\b-\u0010.R\u0016\u00102\u001a\u00020/8\u0002@\u0002X\u0082\u000e¢\u0006\u0006\n\u0004\b0\u00101¨\u00063"}, d2 = {"Landroidx/compose/material/h8;", "T", "Landroidx/compose/ui/g0$d;", "Landroidx/compose/ui/node/g0;", "Landroidx/compose/material/z;", "state", "Lkotlin/Function2;", "Landroidx/compose/ui/unit/v;", "Lkotlin/ParameterName;", "name", "size", "Landroidx/compose/ui/unit/c;", "constraints", "Lkotlin/Pair;", "Landroidx/compose/material/d8;", "anchors", "Landroidx/compose/foundation/gestures/u3;", "orientation", "<init>", "(Landroidx/compose/material/z;Lkotlin/jvm/functions/Function2;Landroidx/compose/foundation/gestures/u3;)V", "", "Qb", "()V", "Landroidx/compose/ui/layout/h1;", "Landroidx/compose/ui/layout/e1;", "measurable", "Landroidx/compose/ui/layout/g1;", "i", "(Landroidx/compose/ui/layout/h1;Landroidx/compose/ui/layout/e1;J)Landroidx/compose/ui/layout/g1;", "p", "Landroidx/compose/material/z;", "jc", "()Landroidx/compose/material/z;", "nc", "(Landroidx/compose/material/z;)V", "q", "Lkotlin/jvm/functions/Function2;", "hc", "()Lkotlin/jvm/functions/Function2;", "lc", "(Lkotlin/jvm/functions/Function2;)V", "r", "Landroidx/compose/foundation/gestures/u3;", "ic", "()Landroidx/compose/foundation/gestures/u3;", "mc", "(Landroidx/compose/foundation/gestures/u3;)V", "", "s", "Z", "didLookahead", "material"}, k = 1, mv = {2, 1, 0}, xi = 48)
+@SourceDebugExtension({"SMAP\nAnchoredDraggable.kt\nKotlin\n*S Kotlin\n*F\n+ 1 AnchoredDraggable.kt\nandroidx/compose/material/DraggableAnchorsNode\n+ 2 IntSize.kt\nandroidx/compose/ui/unit/IntSizeKt\n+ 3 InlineClassHelper.kt\nandroidx/compose/ui/util/InlineClassHelperKt\n*L\n1#1,875:1\n30#2:876\n80#3:877\n*S KotlinDebug\n*F\n+ 1 AnchoredDraggable.kt\nandroidx/compose/material/DraggableAnchorsNode\n*L\n856#1:876\n856#1:877\n*E\n"})
+final class h8<T> extends g0.d implements androidx.compose.ui.node.g0 {
+
+    /* JADX INFO: renamed from: p, reason: collision with root package name */
+    @qd.l
+    private z<T> f17415p;
+
+    /* JADX INFO: renamed from: q, reason: collision with root package name */
+    @qd.l
+    private Function2<? super androidx.compose.ui.unit.v, ? super androidx.compose.ui.unit.c, ? extends Pair<? extends d8<T>, ? extends T>> f17416q;
+
+    /* JADX INFO: renamed from: r, reason: collision with root package name */
+    @qd.l
+    private androidx.compose.foundation.gestures.u3 f17417r;
+
+    /* JADX INFO: renamed from: s, reason: collision with root package name */
+    private boolean f17418s;
+
+    public h8(@qd.l z<T> zVar, @qd.l Function2<? super androidx.compose.ui.unit.v, ? super androidx.compose.ui.unit.c, ? extends Pair<? extends d8<T>, ? extends T>> function2, @qd.l androidx.compose.foundation.gestures.u3 u3Var) {
+        this.f17415p = zVar;
+        this.f17416q = function2;
+        this.f17417r = u3Var;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final Unit kc(androidx.compose.ui.layout.h1 h1Var, h8 h8Var, androidx.compose.ui.layout.t2 t2Var, t2.a aVar) {
+        float fC = h1Var.M7() ? h8Var.f17415p.u().c(h8Var.f17415p.F()) : h8Var.f17415p.K();
+        androidx.compose.foundation.gestures.u3 u3Var = h8Var.f17417r;
+        float f10 = u3Var == androidx.compose.foundation.gestures.u3.Horizontal ? fC : 0.0f;
+        if (u3Var != androidx.compose.foundation.gestures.u3.Vertical) {
+            fC = 0.0f;
+        }
+        t2.a.P(aVar, t2Var, MathKt.L0(f10), MathKt.L0(fC), 0.0f, 4, null);
+        return Unit.f107790a;
+    }
+
+    @Override // androidx.compose.ui.g0.d
+    public void Qb() {
+        this.f17418s = false;
+    }
+
+    @qd.l
+    public final Function2<androidx.compose.ui.unit.v, androidx.compose.ui.unit.c, Pair<d8<T>, T>> hc() {
+        return this.f17416q;
+    }
+
+    @Override // androidx.compose.ui.node.g0
+    @qd.l
+    public androidx.compose.ui.layout.g1 i(@qd.l final androidx.compose.ui.layout.h1 h1Var, @qd.l androidx.compose.ui.layout.e1 e1Var, long j10) {
+        final androidx.compose.ui.layout.t2 t2VarZ0 = e1Var.Z0(j10);
+        if (!h1Var.M7() || !this.f17418s) {
+            Pair<? extends d8<T>, ? extends T> pairInvoke = this.f17416q.invoke(androidx.compose.ui.unit.v.b((((long) t2VarZ0.t1()) & 4294967295L) | (((long) t2VarZ0.w1()) << 32)), androidx.compose.ui.unit.c.a(j10));
+            this.f17415p.U(pairInvoke.e(), pairInvoke.f());
+        }
+        this.f17418s = h1Var.M7() || this.f17418s;
+        return androidx.compose.ui.layout.h1.h8(h1Var, t2VarZ0.w1(), t2VarZ0.t1(), null, new Function1() { // from class: androidx.compose.material.g8
+            @Override // kotlin.jvm.functions.Function1
+            public final Object invoke(Object obj) {
+                return h8.kc(h1Var, this, t2VarZ0, (t2.a) obj);
+            }
+        }, 4, null);
+    }
+
+    @qd.l
+    public final androidx.compose.foundation.gestures.u3 ic() {
+        return this.f17417r;
+    }
+
+    @qd.l
+    public final z<T> jc() {
+        return this.f17415p;
+    }
+
+    public final void lc(@qd.l Function2<? super androidx.compose.ui.unit.v, ? super androidx.compose.ui.unit.c, ? extends Pair<? extends d8<T>, ? extends T>> function2) {
+        this.f17416q = function2;
+    }
+
+    public final void mc(@qd.l androidx.compose.foundation.gestures.u3 u3Var) {
+        this.f17417r = u3Var;
+    }
+
+    public final void nc(@qd.l z<T> zVar) {
+        this.f17415p = zVar;
+    }
+}

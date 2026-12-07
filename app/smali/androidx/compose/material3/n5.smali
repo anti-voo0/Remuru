@@ -1,0 +1,178 @@
+.class public final synthetic Landroidx/compose/material3/n5;
+.super Ljava/lang/Object;
+.source "R8$$SyntheticClass"
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function2;
+
+
+# instance fields
+.field public final synthetic a:Z
+
+.field public final synthetic b:Lkotlin/jvm/functions/Function0;
+
+.field public final synthetic c:Lkotlin/jvm/functions/Function2;
+
+.field public final synthetic d:Landroidx/compose/ui/g0;
+
+.field public final synthetic e:Z
+
+.field public final synthetic f:Lkotlin/jvm/functions/Function2;
+
+.field public final synthetic g:Lkotlin/jvm/functions/Function2;
+
+.field public final synthetic h:Landroidx/compose/ui/graphics/j5;
+
+.field public final synthetic i:Landroidx/compose/material3/vw;
+
+.field public final synthetic j:Landroidx/compose/material3/ww;
+
+.field public final synthetic k:Landroidx/compose/foundation/l1;
+
+.field public final synthetic l:Landroidx/compose/foundation/interaction/j;
+
+.field public final synthetic m:I
+
+.field public final synthetic n:I
+
+.field public final synthetic o:I
+
+
+# direct methods
+.method public synthetic constructor <init>(ZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Landroidx/compose/ui/g0;ZLkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/ui/graphics/j5;Landroidx/compose/material3/vw;Landroidx/compose/material3/ww;Landroidx/compose/foundation/l1;Landroidx/compose/foundation/interaction/j;III)V
+    .locals 0
+
+    .prologue
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 4
+    iput-boolean p1, p0, Landroidx/compose/material3/n5;->a:Z
+
+    .line 6
+    iput-object p2, p0, Landroidx/compose/material3/n5;->b:Lkotlin/jvm/functions/Function0;
+
+    .line 8
+    iput-object p3, p0, Landroidx/compose/material3/n5;->c:Lkotlin/jvm/functions/Function2;
+
+    .line 10
+    iput-object p4, p0, Landroidx/compose/material3/n5;->d:Landroidx/compose/ui/g0;
+
+    .line 12
+    iput-boolean p5, p0, Landroidx/compose/material3/n5;->e:Z
+
+    .line 14
+    iput-object p6, p0, Landroidx/compose/material3/n5;->f:Lkotlin/jvm/functions/Function2;
+
+    .line 16
+    iput-object p7, p0, Landroidx/compose/material3/n5;->g:Lkotlin/jvm/functions/Function2;
+
+    .line 18
+    iput-object p8, p0, Landroidx/compose/material3/n5;->h:Landroidx/compose/ui/graphics/j5;
+
+    .line 20
+    iput-object p9, p0, Landroidx/compose/material3/n5;->i:Landroidx/compose/material3/vw;
+
+    .line 22
+    iput-object p10, p0, Landroidx/compose/material3/n5;->j:Landroidx/compose/material3/ww;
+
+    .line 24
+    iput-object p11, p0, Landroidx/compose/material3/n5;->k:Landroidx/compose/foundation/l1;
+
+    .line 26
+    iput-object p12, p0, Landroidx/compose/material3/n5;->l:Landroidx/compose/foundation/interaction/j;
+
+    .line 28
+    iput p13, p0, Landroidx/compose/material3/n5;->m:I
+
+    .line 30
+    iput p14, p0, Landroidx/compose/material3/n5;->n:I
+
+    .line 32
+    iput p15, p0, Landroidx/compose/material3/n5;->o:I
+
+    .line 34
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 18
+
+    .prologue
+    .line 1
+    move-object/from16 v0, p0
+
+    .line 3
+    iget-boolean v1, v0, Landroidx/compose/material3/n5;->a:Z
+
+    .line 5
+    iget-object v2, v0, Landroidx/compose/material3/n5;->b:Lkotlin/jvm/functions/Function0;
+
+    .line 7
+    iget-object v3, v0, Landroidx/compose/material3/n5;->c:Lkotlin/jvm/functions/Function2;
+
+    .line 9
+    iget-object v4, v0, Landroidx/compose/material3/n5;->d:Landroidx/compose/ui/g0;
+
+    .line 11
+    iget-boolean v5, v0, Landroidx/compose/material3/n5;->e:Z
+
+    .line 13
+    iget-object v6, v0, Landroidx/compose/material3/n5;->f:Lkotlin/jvm/functions/Function2;
+
+    .line 15
+    iget-object v7, v0, Landroidx/compose/material3/n5;->g:Lkotlin/jvm/functions/Function2;
+
+    .line 17
+    iget-object v8, v0, Landroidx/compose/material3/n5;->h:Landroidx/compose/ui/graphics/j5;
+
+    .line 19
+    iget-object v9, v0, Landroidx/compose/material3/n5;->i:Landroidx/compose/material3/vw;
+
+    .line 21
+    iget-object v10, v0, Landroidx/compose/material3/n5;->j:Landroidx/compose/material3/ww;
+
+    .line 23
+    iget-object v11, v0, Landroidx/compose/material3/n5;->k:Landroidx/compose/foundation/l1;
+
+    .line 25
+    iget-object v12, v0, Landroidx/compose/material3/n5;->l:Landroidx/compose/foundation/interaction/j;
+
+    .line 27
+    iget v13, v0, Landroidx/compose/material3/n5;->m:I
+
+    .line 29
+    iget v14, v0, Landroidx/compose/material3/n5;->n:I
+
+    .line 31
+    iget v15, v0, Landroidx/compose/material3/n5;->o:I
+
+    .line 33
+    move-object/from16 v16, p1
+
+    .line 35
+    check-cast v16, Landroidx/compose/runtime/h0;
+
+    .line 37
+    move-object/from16 v17, p2
+
+    .line 39
+    check-cast v17, Ljava/lang/Integer;
+
+    .line 41
+    invoke-virtual/range {v17 .. v17}, Ljava/lang/Integer;->intValue()I
+
+    .line 44
+    move-result v17
+
+    .line 45
+    invoke-static/range {v1 .. v17}, Landroidx/compose/material3/x5;->j(ZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Landroidx/compose/ui/g0;ZLkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/ui/graphics/j5;Landroidx/compose/material3/vw;Landroidx/compose/material3/ww;Landroidx/compose/foundation/l1;Landroidx/compose/foundation/interaction/j;IIILandroidx/compose/runtime/h0;I)Lkotlin/Unit;
+
+    .line 48
+    move-result-object v1
+
+    .line 49
+    return-object v1
+.end method

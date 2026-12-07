@@ -1,0 +1,14 @@
+package androidx.activity;
+
+import android.view.View;
+import android.view.Window;
+import kotlin.Metadata;
+
+/* JADX INFO: compiled from: EdgeToEdge.kt */
+/* JADX INFO: loaded from: classes.dex */
+@Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0005\bb\u0018\u00002\u00020\u0001J?\u0010\r\u001a\u00020\f2\u0006\u0010\u0003\u001a\u00020\u00022\u0006\u0010\u0004\u001a\u00020\u00022\u0006\u0010\u0006\u001a\u00020\u00052\u0006\u0010\b\u001a\u00020\u00072\u0006\u0010\n\u001a\u00020\t2\u0006\u0010\u000b\u001a\u00020\tH&¢\u0006\u0004\b\r\u0010\u000eJ\u0017\u0010\u000f\u001a\u00020\f2\u0006\u0010\u0006\u001a\u00020\u0005H&¢\u0006\u0004\b\u000f\u0010\u0010ø\u0001\u0000\u0082\u0002\u0006\n\u0004\b!0\u0001¨\u0006\u0011À\u0006\u0001"}, d2 = {"Landroidx/activity/u0;", "", "Landroidx/activity/u1;", "statusBarStyle", "navigationBarStyle", "Landroid/view/Window;", "window", "Landroid/view/View;", "view", "", "statusBarIsDark", "navigationBarIsDark", "", "b", "(Landroidx/activity/u1;Landroidx/activity/u1;Landroid/view/Window;Landroid/view/View;ZZ)V", "a", "(Landroid/view/Window;)V", "activity"}, k = 1, mv = {2, 0, 0}, xi = 48)
+interface u0 {
+    void a(@qd.l Window window);
+
+    void b(@qd.l u1 u1Var, @qd.l u1 u1Var2, @qd.l Window window, @qd.l View view, boolean z10, boolean z11);
+}

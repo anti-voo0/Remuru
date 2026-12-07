@@ -1,0 +1,14 @@
+.class public interface abstract Lcom/google/crypto/tink/proto/b2;
+.super Ljava/lang/Object;
+.source "EciesAeadDemParamsOrBuilder.java"
+
+# interfaces
+.implements Lcom/google/crypto/tink/shaded/protobuf/p2;
+
+
+# virtual methods
+.method public abstract O5()Lcom/google/crypto/tink/proto/m5;
+.end method
+
+.method public abstract R7()Z
+.end method

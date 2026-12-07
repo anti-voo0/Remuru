@@ -1,0 +1,11 @@
+package androidx.privacysandbox.ads.adservices.customaudience;
+
+import android.adservices.customaudience.CustomAudienceManager;
+
+/* JADX INFO: compiled from: R8$$SyntheticClass */
+/* JADX INFO: loaded from: classes3.dex */
+public final /* synthetic */ class m {
+    public static /* bridge */ /* synthetic */ Class a() {
+        return CustomAudienceManager.class;
+    }
+}

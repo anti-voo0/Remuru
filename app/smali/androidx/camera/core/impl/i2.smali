@@ -1,0 +1,137 @@
+.class public Landroidx/camera/core/impl/i2;
+.super Landroidx/camera/core/impl/e3;
+.source "MutableStateObservable.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "<T:",
+        "Ljava/lang/Object;",
+        ">",
+        "Landroidx/camera/core/impl/e3<",
+        "TT;>;"
+    }
+.end annotation
+
+
+# direct methods
+.method private constructor <init>(Ljava/lang/Object;Z)V
+    .locals 0
+    .param p1    # Ljava/lang/Object;
+        .annotation build Landroidx/annotation/q0;
+        .end annotation
+    .end param
+
+    .prologue
+    .line 1
+    invoke-direct {p0, p1, p2}, Landroidx/camera/core/impl/e3;-><init>(Ljava/lang/Object;Z)V
+
+    .line 4
+    return-void
+.end method
+
+.method public static k(Ljava/lang/Throwable;)Landroidx/camera/core/impl/i2;
+    .locals 2
+    .param p0    # Ljava/lang/Throwable;
+        .annotation build Landroidx/annotation/o0;
+        .end annotation
+    .end param
+    .annotation build Landroidx/annotation/o0;
+    .end annotation
+
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<T:",
+            "Ljava/lang/Object;",
+            ">(",
+            "Ljava/lang/Throwable;",
+            ")",
+            "Landroidx/camera/core/impl/i2<",
+            "TT;>;"
+        }
+    .end annotation
+
+    .prologue
+    .line 1
+    new-instance v0, Landroidx/camera/core/impl/i2;
+
+    .line 3
+    const/4 v1, 0x1
+
+    .line 4
+    invoke-direct {v0, p0, v1}, Landroidx/camera/core/impl/e3;-><init>(Ljava/lang/Object;Z)V
+
+    .line 7
+    return-object v0
+.end method
+
+.method public static l(Ljava/lang/Object;)Landroidx/camera/core/impl/i2;
+    .locals 2
+    .param p0    # Ljava/lang/Object;
+        .annotation build Landroidx/annotation/q0;
+        .end annotation
+    .end param
+    .annotation build Landroidx/annotation/o0;
+    .end annotation
+
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<T:",
+            "Ljava/lang/Object;",
+            ">(TT;)",
+            "Landroidx/camera/core/impl/i2<",
+            "TT;>;"
+        }
+    .end annotation
+
+    .prologue
+    .line 1
+    new-instance v0, Landroidx/camera/core/impl/i2;
+
+    .line 3
+    const/4 v1, 0x0
+
+    .line 4
+    invoke-direct {v0, p0, v1}, Landroidx/camera/core/impl/e3;-><init>(Ljava/lang/Object;Z)V
+
+    .line 7
+    return-object v0
+.end method
+
+
+# virtual methods
+.method public i(Ljava/lang/Throwable;)V
+    .locals 0
+    .param p1    # Ljava/lang/Throwable;
+        .annotation build Landroidx/annotation/o0;
+        .end annotation
+    .end param
+
+    .prologue
+    .line 1
+    invoke-virtual {p0, p1}, Landroidx/camera/core/impl/e3;->g(Ljava/lang/Throwable;)V
+
+    .line 4
+    return-void
+.end method
+
+.method public j(Ljava/lang/Object;)V
+    .locals 0
+    .param p1    # Ljava/lang/Object;
+        .annotation build Landroidx/annotation/q0;
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(TT;)V"
+        }
+    .end annotation
+
+    .prologue
+    .line 1
+    invoke-virtual {p0, p1}, Landroidx/camera/core/impl/e3;->f(Ljava/lang/Object;)V
+
+    .line 4
+    return-void
+.end method

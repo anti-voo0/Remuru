@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>JavaScriptInterface UI thread test</title>
+    <style>
+        :root { color-scheme: light dark; font-family: sans-serif; }
+        body { margin: 0; padding: 16px; background: #f5f6f8; color: #202124; }
+        h1 { margin: 0 0 8px; font-size: 22px; }
+        h2 { margin: 24px 0 8px; font-size: 17px; }
+        p { margin: 6px 0 12px; line-height: 1.45; }
+        .notice { padding: 12px; border-radius: 8px; background: #fff4ce; color: #5f4500; }
+        .status { position: sticky; top: 0; z-index: 2; margin: 12px 0; padding: 10px;
+            border-radius: 8px; background: #e8f0fe; color: #174ea6; word-break: break-word; }
+        .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        button { min-height: 46px; padding: 8px; border: 0; border-radius: 8px;
+            background: #1a73e8; color: white; font-size: 14px; }
+        button.leave { background: #b3261e; }
+        button.side-effect { background: #6f42c1; }
+        button:active { opacity: .75; }
+        #log { margin-top: 12px; padding: 10px; min-height: 70px; border-radius: 8px;
+            background: #202124; color: #d7f9d0; white-space: pre-wrap; font: 12px monospace; }
+        @media (prefers-color-scheme: dark) {
+            body { background: #121212; color: #eee; }
+            .notice { background: #4d3b00; color: #ffe082; }
+            .status { background: #16345c; color: #d2e3fc; }
+        }
+    </style>
+</head>
+<body>
+<h1>AirDroid Kids JS interface test</h1>
+<p>This local page invokes the <code>android</code> JavaScript interface methods changed by the UI-thread fix.</p>
+<div class="notice">
+    Red buttons leave or close this page. Purple buttons may trigger billing or app services.
+    Debug Toast checks are visible only in debug builds. “Dispatched” means the bridge accepted
+    the call; confirm the expected native UI appears without a thread exception.
+</div>
+<div id="status" class="status">Ready. JavaScript bridge: checking…</div>
+
+<h2>Dialog, Toast, and visible UI</h2>
+<div class="grid">
+    <button onclick="invokeNative('showToast', ['JavaScriptInterface UI thread test'])">showToast</button>
+    <button onclick="invokeNative('showHelpDialog', ['Called from the embedded JavaScriptInterface test page.'])">showHelpDialog</button>
+    <button onclick="invokeNative('showLoadingDialog')">showLoadingDialog</button>
+    <button onclick="invokeNative('dismissLoadingDialog')">dismissLoadingDialog</button>
+    <button class="side-effect" onclick="invokeNative('launchGooglePurchase', [1])">launchGooglePurchase(1)</button>
+    <button class="side-effect" onclick="invokeNative('launchGooglePurchase', [1, 'test_discount'])">launchGooglePurchase(2)</button>
+    <button class="side-effect" onclick="invokeNative('launchGooglePurchase', [1, 0, 0])">launchGooglePurchase(3)</button>
+    <button class="side-effect" onclick="invokeNative('launchGooglePurchase', [JSON.stringify({mode_id:1,discount_code:'test_discount',event_id:'test_event'})])">launchGooglePurchase(json)</button>
+</div>
+
+<h2>Services</h2>
+<div class="grid">
+    <button class="side-effect" onclick="invokeNative('startService', ['com.sand.airdroidkid.common.DEBUG_NO_OP'])">startService</button>
+</div>
+
+<h2>Navigation — leaves this page</h2>
+<div class="grid">
+    <button class="leave" onclick="invokeNative('finish')">finish</button>
+    <button class="leave" onclick="invokeNative('setResult', [0])">setResult</button>
+    <button class="leave" onclick="invokeNative('onFinish', [false])">onFinish</button>
+    <button class="leave" onclick="invokeNative('onFinished', [false])">onFinished</button>
+    <button class="leave" onclick="invokeNative('onBackPressed')">onBackPressed</button>
+    <button class="leave" onclick="invokeNative('goBack')">goBack</button>
+    <button class="leave" onclick="invokeNative('sendIntentAction', ['android.settings.SETTINGS'])">sendIntentAction</button>
+    <button class="leave" onclick="invokeNative('startActivity', ['com.sand.airdroidkid.common.ui.base.web.SandWebActivity'])">startActivity</button>
+    <button class="leave" onclick="invokeNative('openChatAi', ['JavaScriptInterface UI thread test'])">openChatAi</button>
+    <button class="leave" onclick="invokeNative('openBrowser', ['https://www.airdroid.com/parent-control/'])">openBrowser</button>
+</div>
+
+<div id="log">No calls yet.</div>
+<script>
+    const statusView = document.getElementById('status');
+    const logView = document.getElementById('log');
+
+    function appendLog(message) {
+        const time = new Date().toLocaleTimeString();
+        logView.textContent = '[' + time + '] ' + message + '\n' +
+            (logView.textContent === 'No calls yet.' ? '' : logView.textContent);
+    }
+
+    function invokeNative(method, args) {
+        args = args || [];
+        try {
+            if (!window.android || typeof window.android[method] !== 'function') {
+                throw new Error('android.' + method + ' is unavailable');
+            }
+            window.android[method].apply(window.android, args);
+            statusView.textContent = 'Dispatched android.' + method + '(' + args.join(', ') + ')';
+            appendLog('DISPATCHED: ' + method);
+        } catch (error) {
+            statusView.textContent = 'FAILED: ' + error;
+            appendLog('FAIL: ' + method + ' — ' + error);
+        }
+    }
+
+    statusView.textContent = window.android
+        ? 'Ready. JavaScript bridge is available.'
+        : 'FAILED: JavaScript bridge is unavailable.';
+</script>
+</body>
+</html>

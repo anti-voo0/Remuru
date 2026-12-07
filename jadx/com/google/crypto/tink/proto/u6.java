@@ -1,0 +1,23 @@
+package com.google.crypto.tink.proto;
+
+/* JADX INFO: compiled from: RsaSsaPkcs1PrivateKeyOrBuilder.java */
+/* JADX INFO: loaded from: classes5.dex */
+public interface u6 extends com.google.crypto.tink.shaded.protobuf.p2 {
+    com.google.crypto.tink.shaded.protobuf.u L();
+
+    com.google.crypto.tink.shaded.protobuf.u S();
+
+    com.google.crypto.tink.shaded.protobuf.u T();
+
+    com.google.crypto.tink.shaded.protobuf.u V();
+
+    com.google.crypto.tink.shaded.protobuf.u Z();
+
+    com.google.crypto.tink.shaded.protobuf.u a0();
+
+    int getVersion();
+
+    v6 h();
+
+    boolean m();
+}

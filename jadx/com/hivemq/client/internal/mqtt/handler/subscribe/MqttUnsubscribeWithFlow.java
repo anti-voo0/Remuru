@@ -1,0 +1,27 @@
+package com.hivemq.client.internal.mqtt.handler.subscribe;
+
+import com.hivemq.client.internal.mqtt.message.unsubscribe.MqttUnsubscribe;
+import com.hivemq.client.internal.mqtt.message.unsubscribe.unsuback.MqttUnsubAck;
+import com.hivemq.client.internal.shaded.org.jetbrains.annotations.NotNull;
+
+/* JADX INFO: loaded from: classes5.dex */
+class MqttUnsubscribeWithFlow extends MqttSubOrUnsubWithFlow {
+
+    @NotNull
+    private final MqttSubOrUnsubAckFlow<MqttUnsubAck> unsubAckFlow;
+
+    @NotNull
+    final MqttUnsubscribe unsubscribe;
+
+    MqttUnsubscribeWithFlow(@NotNull MqttUnsubscribe mqttUnsubscribe, @NotNull MqttSubOrUnsubAckFlow<MqttUnsubAck> mqttSubOrUnsubAckFlow) {
+        this.unsubscribe = mqttUnsubscribe;
+        this.unsubAckFlow = mqttSubOrUnsubAckFlow;
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    @Override // com.hivemq.client.internal.mqtt.handler.subscribe.MqttSubOrUnsubWithFlow
+    @NotNull
+    public MqttSubOrUnsubAckFlow<MqttUnsubAck> getFlow() {
+        return this.unsubAckFlow;
+    }
+}

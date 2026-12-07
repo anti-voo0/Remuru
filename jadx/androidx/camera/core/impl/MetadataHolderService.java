@@ -1,0 +1,17 @@
+package androidx.camera.core.impl;
+
+import android.app.Service;
+import android.content.Intent;
+import android.os.IBinder;
+
+/* JADX INFO: loaded from: classes.dex */
+public class MetadataHolderService extends Service {
+    private MetadataHolderService() {
+    }
+
+    @Override // android.app.Service
+    @androidx.annotation.q0
+    public IBinder onBind(@androidx.annotation.o0 Intent intent) {
+        throw new UnsupportedOperationException();
+    }
+}

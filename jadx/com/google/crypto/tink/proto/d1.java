@@ -1,0 +1,11 @@
+package com.google.crypto.tink.proto;
+
+/* JADX INFO: compiled from: AesSiv.java */
+/* JADX INFO: loaded from: classes5.dex */
+public final class d1 {
+    private d1() {
+    }
+
+    public static void a(com.google.crypto.tink.shaded.protobuf.u0 registry) {
+    }
+}

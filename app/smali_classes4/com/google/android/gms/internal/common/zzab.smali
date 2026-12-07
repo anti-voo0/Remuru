@@ -1,0 +1,21 @@
+.class public Lcom/google/android/gms/internal/common/zzab;
+.super Ljava/lang/Object;
+.source "com.google.android.gms:play-services-basement@@18.3.0"
+
+
+# annotations
+.annotation runtime Ly5/f;
+.end annotation
+
+
+# direct methods
+.method constructor <init>()V
+    .locals 0
+
+    .prologue
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 4
+    return-void
+.end method

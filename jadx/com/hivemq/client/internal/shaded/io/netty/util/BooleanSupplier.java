@@ -1,0 +1,19 @@
+package com.hivemq.client.internal.shaded.io.netty.util;
+
+/* JADX INFO: loaded from: classes5.dex */
+public interface BooleanSupplier {
+    public static final BooleanSupplier FALSE_SUPPLIER = new BooleanSupplier() { // from class: com.hivemq.client.internal.shaded.io.netty.util.BooleanSupplier.1
+        @Override // com.hivemq.client.internal.shaded.io.netty.util.BooleanSupplier
+        public boolean get() {
+            return false;
+        }
+    };
+    public static final BooleanSupplier TRUE_SUPPLIER = new BooleanSupplier() { // from class: com.hivemq.client.internal.shaded.io.netty.util.BooleanSupplier.2
+        @Override // com.hivemq.client.internal.shaded.io.netty.util.BooleanSupplier
+        public boolean get() {
+            return true;
+        }
+    };
+
+    boolean get() throws Exception;
+}

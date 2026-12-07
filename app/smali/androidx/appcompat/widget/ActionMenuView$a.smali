@@ -1,0 +1,28 @@
+.class public interface abstract Landroidx/appcompat/widget/ActionMenuView$a;
+.super Ljava/lang/Object;
+.source "ActionMenuView.java"
+
+
+# annotations
+.annotation build Landroidx/annotation/c1;
+    value = {
+        .enum Landroidx/annotation/c1$a;->LIBRARY_GROUP_PREFIX:Landroidx/annotation/c1$a;
+    }
+.end annotation
+
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/appcompat/widget/ActionMenuView;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x609
+    name = "a"
+.end annotation
+
+
+# virtual methods
+.method public abstract d()Z
+.end method
+
+.method public abstract e()Z
+.end method

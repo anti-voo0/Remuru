@@ -1,0 +1,17 @@
+package com.hivemq.client.internal.shaded.io.netty.util.internal.shaded.org.jctools.queues.atomic;
+
+import com.hivemq.client.internal.shaded.io.netty.util.internal.shaded.org.jctools.util.Pow2;
+import com.hivemq.client.internal.shaded.io.netty.util.internal.shaded.org.jctools.util.RangeUtil;
+
+/* JADX INFO: compiled from: MpscChunkedAtomicArrayQueue.java */
+/* JADX INFO: loaded from: classes5.dex */
+abstract class MpscChunkedAtomicArrayQueueColdProducerFields<E> extends BaseMpscLinkedAtomicArrayQueue<E> {
+    protected final long maxQueueCapacity;
+
+    MpscChunkedAtomicArrayQueueColdProducerFields(int i10, int i11) {
+        super(i10);
+        RangeUtil.checkGreaterThanOrEqual(i11, 4, "maxCapacity");
+        RangeUtil.checkLessThan(Pow2.roundToPowerOfTwo(i10), Pow2.roundToPowerOfTwo(i11), "initialCapacity");
+        this.maxQueueCapacity = ((long) Pow2.roundToPowerOfTwo(i11)) << 1;
+    }
+}

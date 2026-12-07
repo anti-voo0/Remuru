@@ -1,0 +1,21 @@
+package kotlinx.coroutines.scheduling;
+
+import kotlin.Metadata;
+
+/* JADX INFO: compiled from: Tasks.kt */
+/* JADX INFO: loaded from: classes7.dex */
+@Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\u0003\bÀ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000f\u0010\u0005\u001a\u00020\u0004H\u0016¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\u0007"}, d2 = {"Lkotlinx/coroutines/scheduling/f;", "Lkotlinx/coroutines/scheduling/h;", "<init>", "()V", "", "a", "()J", "kotlinx-coroutines-core"}, k = 1, mv = {2, 0, 0}, xi = 48)
+public final class f extends h {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    @qd.l
+    public static final f f110639a = new f();
+
+    private f() {
+    }
+
+    @Override // kotlinx.coroutines.scheduling.h
+    public long a() {
+        return System.nanoTime();
+    }
+}

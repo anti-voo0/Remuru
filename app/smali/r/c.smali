@@ -1,0 +1,102 @@
+.class public final Lr/c;
+.super Ljava/lang/Object;
+.source "LockExt.kt"
+
+
+# annotations
+.annotation system Ldalvik/annotation/SourceDebugExtension;
+    value = "SMAP\nLockExt.kt\nKotlin\n*S Kotlin\n*F\n+ 1 LockExt.kt\nandroidx/collection/internal/LockExtKt\n+ 2 Lock.jvm.kt\nandroidx/collection/internal/Lock\n*L\n1#1,29:1\n26#2:30\n*S KotlinDebug\n*F\n+ 1 LockExt.kt\nandroidx/collection/internal/LockExtKt\n*L\n27#1:30\n*E\n"
+.end annotation
+
+.annotation runtime Lkotlin/Metadata;
+    d1 = {
+        "\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0008\u0004\u001a8\u0010\u0004\u001a\u00028\u0000\"\u0004\u0008\u0000\u0010\u0000*\u00020\u00012\u000c\u0010\u0003\u001a\u0008\u0012\u0004\u0012\u00028\u00000\u0002H\u0080\u0008\u00f8\u0001\u0000\u0082\u0002\n\n\u0008\u0008\u0001\u0012\u0002\u0010\u0001 \u0001\u00a2\u0006\u0004\u0008\u0004\u0010\u0005\u0082\u0002\u0007\n\u0005\u0008\u009920\u0001\u00a8\u0006\u0006"
+    }
+    d2 = {
+        "T",
+        "Lr/b;",
+        "Lkotlin/Function0;",
+        "block",
+        "a",
+        "(Lr/b;Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;",
+        "collection"
+    }
+    k = 0x2
+    mv = {
+        0x1,
+        0x9,
+        0x0
+    }
+    xi = 0x30
+.end annotation
+
+.annotation build Lkotlin/jvm/internal/SourceDebugExtension;
+    value = {
+        "SMAP\nLockExt.kt\nKotlin\n*S Kotlin\n*F\n+ 1 LockExt.kt\nandroidx/collection/internal/LockExtKt\n+ 2 Lock.jvm.kt\nandroidx/collection/internal/Lock\n*L\n1#1,29:1\n26#2:30\n*S KotlinDebug\n*F\n+ 1 LockExt.kt\nandroidx/collection/internal/LockExtKt\n*L\n27#1:30\n*E\n"
+    }
+.end annotation
+
+
+# direct methods
+.method public static final a(Lr/b;Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;
+    .locals 1
+    .param p0    # Lr/b;
+        .annotation build Lqd/l;
+        .end annotation
+    .end param
+    .param p1    # Lkotlin/jvm/functions/Function0;
+        .annotation build Lqd/l;
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<T:",
+            "Ljava/lang/Object;",
+            ">(",
+            "Lr/b;",
+            "Lkotlin/jvm/functions/Function0<",
+            "+TT;>;)TT;"
+        }
+    .end annotation
+
+    .prologue
+    .line 1
+    const-string v0, "<this>"
+
+    .line 3
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->p(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 6
+    const-string v0, "block"
+
+    .line 8
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->p(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 11
+    monitor-enter p0
+
+    .line 12
+    :try_start_0
+    invoke-interface {p1}, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
+
+    .line 15
+    move-result-object p1
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 16
+    monitor-exit p0
+
+    .line 17
+    return-object p1
+
+    .line 18
+    :catchall_0
+    move-exception p1
+
+    .line 19
+    monitor-exit p0
+
+    .line 20
+    throw p1
+.end method

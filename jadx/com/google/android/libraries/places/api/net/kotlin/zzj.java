@@ -1,0 +1,25 @@
+package com.google.android.libraries.places.api.net.kotlin;
+
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.jvm.internal.ContinuationImpl;
+import qd.l;
+import qd.m;
+
+/* JADX INFO: compiled from: com.google.android.libraries.places:places@@5.0.0 */
+/* JADX INFO: loaded from: classes4.dex */
+final class zzj extends ContinuationImpl {
+    /* synthetic */ Object zza;
+    int zzb;
+
+    zzj(Continuation continuation) {
+        super(continuation);
+    }
+
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @m
+    public final Object invokeSuspend(@l Object obj) {
+        this.zza = obj;
+        this.zzb |= Integer.MIN_VALUE;
+        return PlacesClientKt.awaitFetchPlace(null, null, null, null, this);
+    }
+}

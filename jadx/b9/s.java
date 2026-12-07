@@ -1,0 +1,61 @@
+package b9;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
+import com.sand.airdroidkid.common.f;
+
+/* JADX INFO: compiled from: AdListItemBinding.java */
+/* JADX INFO: loaded from: classes6.dex */
+public final class s implements a4.b {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    @androidx.annotation.o0
+    private final RelativeLayout f66525a;
+
+    /* JADX INFO: renamed from: b, reason: collision with root package name */
+    @androidx.annotation.o0
+    public final TextView f66526b;
+
+    private s(@androidx.annotation.o0 RelativeLayout rootView, @androidx.annotation.o0 TextView text) {
+        this.f66525a = rootView;
+        this.f66526b = text;
+    }
+
+    @androidx.annotation.o0
+    public static s a(@androidx.annotation.o0 View rootView) {
+        int i10 = f.j.Tg;
+        TextView textView = (TextView) a4.c.a(rootView, i10);
+        if (textView != null) {
+            return new s((RelativeLayout) rootView, textView);
+        }
+        throw new NullPointerException("Missing required view with ID: ".concat(rootView.getResources().getResourceName(i10)));
+    }
+
+    @androidx.annotation.o0
+    public static s c(@androidx.annotation.o0 LayoutInflater inflater) {
+        return d(inflater, null, false);
+    }
+
+    @androidx.annotation.o0
+    public static s d(@androidx.annotation.o0 LayoutInflater inflater, @androidx.annotation.q0 ViewGroup parent, boolean attachToParent) {
+        View viewInflate = inflater.inflate(f.m.W, parent, false);
+        if (attachToParent) {
+            parent.addView(viewInflate);
+        }
+        return a(viewInflate);
+    }
+
+    @androidx.annotation.o0
+    public RelativeLayout b() {
+        return this.f66525a;
+    }
+
+    @Override // a4.b
+    @androidx.annotation.o0
+    public View getRoot() {
+        return this.f66525a;
+    }
+}

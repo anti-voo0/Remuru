@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@android:color/white" />
+    <item android:gravity="center" android:height="288.0dip" android:width="288.0dip" android:drawable="@drawable/splash_logo_cast" />
+    <item android:gravity="bottom|center" android:height="80.0dip" android:width="200.0dip" android:drawable="@drawable/splash_logo_cast_2" android:bottom="80.0dip" />
+</layer-list>

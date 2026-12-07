@@ -1,0 +1,12 @@
+package d6;
+
+import java.lang.annotation.Documented;
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Target;
+
+/* JADX INFO: compiled from: PreviewApi.java */
+/* JADX INFO: loaded from: classes5.dex */
+@Target({ElementType.TYPE, ElementType.FIELD, ElementType.METHOD, ElementType.CONSTRUCTOR})
+@Documented
+public @interface b {
+}

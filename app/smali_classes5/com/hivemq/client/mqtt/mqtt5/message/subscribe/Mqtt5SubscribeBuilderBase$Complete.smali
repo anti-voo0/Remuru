@@ -1,0 +1,66 @@
+.class public interface abstract Lcom/hivemq/client/mqtt/mqtt5/message/subscribe/Mqtt5SubscribeBuilderBase$Complete;
+.super Ljava/lang/Object;
+.source "Mqtt5SubscribeBuilderBase.java"
+
+# interfaces
+.implements Lcom/hivemq/client/mqtt/mqtt5/message/subscribe/Mqtt5SubscribeBuilderBase;
+
+
+# annotations
+.annotation build Lcom/hivemq/client/annotations/DoNotImplement;
+.end annotation
+
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/hivemq/client/mqtt/mqtt5/message/subscribe/Mqtt5SubscribeBuilderBase;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x609
+    name = "Complete"
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "<C::",
+        "Lcom/hivemq/client/mqtt/mqtt5/message/subscribe/Mqtt5SubscribeBuilderBase$Complete<",
+        "TC;>;>",
+        "Ljava/lang/Object;",
+        "Lcom/hivemq/client/mqtt/mqtt5/message/subscribe/Mqtt5SubscribeBuilderBase<",
+        "TC;>;"
+    }
+.end annotation
+
+
+# virtual methods
+.method public abstract userProperties()Lcom/hivemq/client/mqtt/mqtt5/datatypes/Mqtt5UserPropertiesBuilder$Nested;
+    .annotation build Lcom/hivemq/client/annotations/CheckReturnValue;
+    .end annotation
+
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Lcom/hivemq/client/mqtt/mqtt5/datatypes/Mqtt5UserPropertiesBuilder$Nested<",
+            "+TC;>;"
+        }
+    .end annotation
+.end method
+
+.method public abstract userProperties(Lcom/hivemq/client/mqtt/mqtt5/datatypes/Mqtt5UserProperties;)Lcom/hivemq/client/mqtt/mqtt5/message/subscribe/Mqtt5SubscribeBuilderBase$Complete;
+    .param p1    # Lcom/hivemq/client/mqtt/mqtt5/datatypes/Mqtt5UserProperties;
+        .annotation build Lcom/hivemq/client/internal/shaded/org/jetbrains/annotations/NotNull;
+        .end annotation
+    .end param
+    .annotation build Lcom/hivemq/client/annotations/CheckReturnValue;
+    .end annotation
+
+    .annotation build Lcom/hivemq/client/internal/shaded/org/jetbrains/annotations/NotNull;
+    .end annotation
+
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcom/hivemq/client/mqtt/mqtt5/datatypes/Mqtt5UserProperties;",
+            ")TC;"
+        }
+    .end annotation
+.end method

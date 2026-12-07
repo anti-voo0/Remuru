@@ -1,0 +1,882 @@
+.class public Landroidx/constraintlayout/widget/j;
+.super Ljava/lang/Object;
+.source "StateSet.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Landroidx/constraintlayout/widget/j$a;,
+        Landroidx/constraintlayout/widget/j$b;
+    }
+.end annotation
+
+
+# static fields
+.field public static final f:Ljava/lang/String;
+
+.field private static final g:Z
+
+
+# instance fields
+.field a:I
+
+.field b:I
+
+.field c:I
+
+.field private d:Landroid/util/SparseArray;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Landroid/util/SparseArray<",
+            "Landroidx/constraintlayout/widget/j$a;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private e:Landroidx/constraintlayout/widget/g;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    const-string v0, "ConstraintLayoutStates"
+
+    sput-object v0, Landroidx/constraintlayout/widget/j;->f:Ljava/lang/String;
+
+    return-void
+.end method
+
+.method public constructor <init>(Landroid/content/Context;Lorg/xmlpull/v1/XmlPullParser;)V
+    .locals 1
+
+    .prologue
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 4
+    const/4 v0, -0x1
+
+    .line 5
+    iput v0, p0, Landroidx/constraintlayout/widget/j;->a:I
+
+    .line 7
+    iput v0, p0, Landroidx/constraintlayout/widget/j;->b:I
+
+    .line 9
+    iput v0, p0, Landroidx/constraintlayout/widget/j;->c:I
+
+    .line 11
+    new-instance v0, Landroid/util/SparseArray;
+
+    .line 13
+    invoke-direct {v0}, Landroid/util/SparseArray;-><init>()V
+
+    .line 16
+    iput-object v0, p0, Landroidx/constraintlayout/widget/j;->d:Landroid/util/SparseArray;
+
+    .line 18
+    const/4 v0, 0x0
+
+    .line 19
+    iput-object v0, p0, Landroidx/constraintlayout/widget/j;->e:Landroidx/constraintlayout/widget/g;
+
+    .line 21
+    invoke-direct {p0, p1, p2}, Landroidx/constraintlayout/widget/j;->b(Landroid/content/Context;Lorg/xmlpull/v1/XmlPullParser;)V
+
+    .line 24
+    return-void
+.end method
+
+.method private b(Landroid/content/Context;Lorg/xmlpull/v1/XmlPullParser;)V
+    .locals 8
+
+    .prologue
+    .line 1
+    invoke-static {p2}, Landroid/util/Xml;->asAttributeSet(Lorg/xmlpull/v1/XmlPullParser;)Landroid/util/AttributeSet;
+
+    .line 4
+    move-result-object v0
+
+    .line 5
+    sget-object v1, Landroidx/constraintlayout/widget/h$c;->Ae:[I
+
+    .line 7
+    invoke-virtual {p1, v0, v1}, Landroid/content/Context;->obtainStyledAttributes(Landroid/util/AttributeSet;[I)Landroid/content/res/TypedArray;
+
+    .line 10
+    move-result-object v0
+
+    .line 11
+    invoke-virtual {v0}, Landroid/content/res/TypedArray;->getIndexCount()I
+
+    .line 14
+    move-result v1
+
+    .line 15
+    const/4 v2, 0x0
+
+    .line 16
+    move v3, v2
+
+    .line 17
+    :goto_0
+    if-ge v3, v1, :cond_1
+
+    .line 19
+    invoke-virtual {v0, v3}, Landroid/content/res/TypedArray;->getIndex(I)I
+
+    .line 22
+    move-result v4
+
+    .line 23
+    sget v5, Landroidx/constraintlayout/widget/h$c;->Be:I
+
+    .line 25
+    if-ne v4, v5, :cond_0
+
+    .line 27
+    iget v5, p0, Landroidx/constraintlayout/widget/j;->a:I
+
+    .line 29
+    invoke-virtual {v0, v4, v5}, Landroid/content/res/TypedArray;->getResourceId(II)I
+
+    .line 32
+    move-result v4
+
+    .line 33
+    iput v4, p0, Landroidx/constraintlayout/widget/j;->a:I
+
+    .line 35
+    :cond_0
+    add-int/lit8 v3, v3, 0x1
+
+    .line 37
+    goto :goto_0
+
+    .line 38
+    :cond_1
+    invoke-virtual {v0}, Landroid/content/res/TypedArray;->recycle()V
+
+    .line 41
+    :try_start_0
+    invoke-interface {p2}, Lorg/xmlpull/v1/XmlPullParser;->getEventType()I
+
+    .line 44
+    move-result v0
+    :try_end_0
+    .catch Lorg/xmlpull/v1/XmlPullParserException; {:try_start_0 .. :try_end_0} :catch_0
+    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+
+    .line 45
+    const/4 v1, 0x0
+
+    .line 46
+    :goto_1
+    const/4 v3, 0x1
+
+    .line 47
+    if-eq v0, v3, :cond_8
+
+    .line 49
+    const-string v4, "StateSet"
+
+    .line 51
+    const/4 v5, 0x3
+
+    .line 52
+    const/4 v6, 0x2
+
+    .line 53
+    if-eq v0, v6, :cond_3
+
+    .line 55
+    if-eq v0, v5, :cond_2
+
+    .line 57
+    goto :goto_4
+
+    .line 58
+    :cond_2
+    :try_start_1
+    invoke-interface {p2}, Lorg/xmlpull/v1/XmlPullParser;->getName()Ljava/lang/String;
+
+    .line 61
+    move-result-object v0
+
+    .line 62
+    invoke-virtual {v4, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    .line 65
+    move-result v0
+
+    .line 66
+    if-eqz v0, :cond_7
+
+    .line 68
+    goto :goto_5
+
+    .line 69
+    :cond_3
+    invoke-interface {p2}, Lorg/xmlpull/v1/XmlPullParser;->getName()Ljava/lang/String;
+
+    .line 72
+    move-result-object v0
+
+    .line 73
+    invoke-virtual {v0}, Ljava/lang/String;->hashCode()I
+
+    .line 76
+    move-result v7
+
+    .line 77
+    sparse-switch v7, :sswitch_data_0
+
+    .line 80
+    goto :goto_2
+
+    .line 81
+    :sswitch_0
+    const-string v3, "Variant"
+
+    .line 83
+    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    .line 86
+    move-result v0
+
+    .line 87
+    if-eqz v0, :cond_4
+
+    .line 89
+    move v3, v5
+
+    .line 90
+    goto :goto_3
+
+    .line 91
+    :sswitch_1
+    invoke-virtual {v0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    .line 94
+    move-result v0
+
+    .line 95
+    if-eqz v0, :cond_4
+
+    .line 97
+    goto :goto_3
+
+    .line 98
+    :sswitch_2
+    const-string v3, "LayoutDescription"
+
+    .line 100
+    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    .line 103
+    move-result v0
+
+    .line 104
+    if-eqz v0, :cond_4
+
+    .line 106
+    move v3, v2
+
+    .line 107
+    goto :goto_3
+
+    .line 108
+    :sswitch_3
+    const-string v3, "State"
+
+    .line 110
+    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    .line 113
+    move-result v0
+
+    .line 114
+    if-eqz v0, :cond_4
+
+    .line 116
+    move v3, v6
+
+    .line 117
+    goto :goto_3
+
+    .line 118
+    :cond_4
+    :goto_2
+    const/4 v3, -0x1
+
+    .line 119
+    :goto_3
+    if-eq v3, v6, :cond_6
+
+    .line 121
+    if-eq v3, v5, :cond_5
+
+    .line 123
+    goto :goto_4
+
+    .line 124
+    :cond_5
+    new-instance v0, Landroidx/constraintlayout/widget/j$b;
+
+    .line 126
+    invoke-direct {v0, p1, p2}, Landroidx/constraintlayout/widget/j$b;-><init>(Landroid/content/Context;Lorg/xmlpull/v1/XmlPullParser;)V
+
+    .line 129
+    if-eqz v1, :cond_7
+
+    .line 131
+    invoke-virtual {v1, v0}, Landroidx/constraintlayout/widget/j$a;->a(Landroidx/constraintlayout/widget/j$b;)V
+
+    .line 134
+    goto :goto_4
+
+    .line 135
+    :cond_6
+    new-instance v1, Landroidx/constraintlayout/widget/j$a;
+
+    .line 137
+    invoke-direct {v1, p1, p2}, Landroidx/constraintlayout/widget/j$a;-><init>(Landroid/content/Context;Lorg/xmlpull/v1/XmlPullParser;)V
+
+    .line 140
+    iget-object v0, p0, Landroidx/constraintlayout/widget/j;->d:Landroid/util/SparseArray;
+
+    .line 142
+    iget v3, v1, Landroidx/constraintlayout/widget/j$a;->a:I
+
+    .line 144
+    invoke-virtual {v0, v3, v1}, Landroid/util/SparseArray;->put(ILjava/lang/Object;)V
+
+    .line 147
+    :cond_7
+    :goto_4
+    invoke-interface {p2}, Lorg/xmlpull/v1/XmlPullParser;->next()I
+
+    .line 150
+    move-result v0
+    :try_end_1
+    .catch Lorg/xmlpull/v1/XmlPullParserException; {:try_start_1 .. :try_end_1} :catch_0
+    .catch Ljava/io/IOException; {:try_start_1 .. :try_end_1} :catch_0
+
+    .line 151
+    goto :goto_1
+
+    .line 152
+    :catch_0
+    :cond_8
+    :goto_5
+    return-void
+
+    .line 77
+    :sswitch_data_0
+    .sparse-switch
+        0x4c7d471 -> :sswitch_3
+        0x4d92b252 -> :sswitch_2
+        0x526c4e31 -> :sswitch_1
+        0x7155a865 -> :sswitch_0
+    .end sparse-switch
+.end method
+
+
+# virtual methods
+.method public a(IIFF)I
+    .locals 6
+
+    .prologue
+    .line 1
+    iget-object v0, p0, Landroidx/constraintlayout/widget/j;->d:Landroid/util/SparseArray;
+
+    .line 3
+    invoke-virtual {v0, p2}, Landroid/util/SparseArray;->get(I)Ljava/lang/Object;
+
+    .line 6
+    move-result-object v0
+
+    .line 7
+    check-cast v0, Landroidx/constraintlayout/widget/j$a;
+
+    .line 9
+    if-nez v0, :cond_0
+
+    .line 11
+    return p2
+
+    .line 12
+    :cond_0
+    const/high16 p2, -0x40800000    # -1.0f
+
+    .line 14
+    cmpl-float v1, p3, p2
+
+    .line 16
+    const/4 v2, 0x0
+
+    .line 17
+    if-eqz v1, :cond_6
+
+    .line 19
+    cmpl-float p2, p4, p2
+
+    .line 21
+    if-nez p2, :cond_1
+
+    .line 23
+    goto :goto_1
+
+    .line 24
+    :cond_1
+    iget-object p2, v0, Landroidx/constraintlayout/widget/j$a;->b:Ljava/util/ArrayList;
+
+    .line 26
+    invoke-virtual {p2}, Ljava/util/ArrayList;->size()I
+
+    .line 29
+    move-result v1
+
+    .line 30
+    const/4 v3, 0x0
+
+    .line 31
+    :cond_2
+    :goto_0
+    if-ge v2, v1, :cond_4
+
+    .line 33
+    invoke-virtual {p2, v2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    .line 36
+    move-result-object v4
+
+    .line 37
+    add-int/lit8 v2, v2, 0x1
+
+    .line 39
+    check-cast v4, Landroidx/constraintlayout/widget/j$b;
+
+    .line 41
+    invoke-virtual {v4, p3, p4}, Landroidx/constraintlayout/widget/j$b;->a(FF)Z
+
+    .line 44
+    move-result v5
+
+    .line 45
+    if-eqz v5, :cond_2
+
+    .line 47
+    iget v3, v4, Landroidx/constraintlayout/widget/j$b;->f:I
+
+    .line 49
+    if-ne p1, v3, :cond_3
+
+    .line 51
+    goto :goto_2
+
+    .line 52
+    :cond_3
+    move-object v3, v4
+
+    .line 53
+    goto :goto_0
+
+    .line 54
+    :cond_4
+    if-eqz v3, :cond_5
+
+    .line 56
+    iget p1, v3, Landroidx/constraintlayout/widget/j$b;->f:I
+
+    .line 58
+    return p1
+
+    .line 59
+    :cond_5
+    iget p1, v0, Landroidx/constraintlayout/widget/j$a;->c:I
+
+    .line 61
+    return p1
+
+    .line 62
+    :cond_6
+    :goto_1
+    iget p2, v0, Landroidx/constraintlayout/widget/j$a;->c:I
+
+    .line 64
+    if-ne p2, p1, :cond_7
+
+    .line 66
+    goto :goto_2
+
+    .line 67
+    :cond_7
+    iget-object p2, v0, Landroidx/constraintlayout/widget/j$a;->b:Ljava/util/ArrayList;
+
+    .line 69
+    invoke-virtual {p2}, Ljava/util/ArrayList;->size()I
+
+    .line 72
+    move-result p3
+
+    .line 73
+    :cond_8
+    if-ge v2, p3, :cond_9
+
+    .line 75
+    invoke-virtual {p2, v2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    .line 78
+    move-result-object p4
+
+    .line 79
+    add-int/lit8 v2, v2, 0x1
+
+    .line 81
+    check-cast p4, Landroidx/constraintlayout/widget/j$b;
+
+    .line 83
+    iget p4, p4, Landroidx/constraintlayout/widget/j$b;->f:I
+
+    .line 85
+    if-ne p1, p4, :cond_8
+
+    .line 87
+    :goto_2
+    return p1
+
+    .line 88
+    :cond_9
+    iget p1, v0, Landroidx/constraintlayout/widget/j$a;->c:I
+
+    .line 90
+    return p1
+.end method
+
+.method public c(IFF)Z
+    .locals 4
+
+    .prologue
+    .line 1
+    iget v0, p0, Landroidx/constraintlayout/widget/j;->b:I
+
+    .line 3
+    const/4 v1, 0x1
+
+    .line 4
+    if-eq v0, p1, :cond_0
+
+    .line 6
+    return v1
+
+    .line 7
+    :cond_0
+    const/4 v2, -0x1
+
+    .line 8
+    const/4 v3, 0x0
+
+    .line 9
+    if-ne p1, v2, :cond_1
+
+    .line 11
+    iget-object p1, p0, Landroidx/constraintlayout/widget/j;->d:Landroid/util/SparseArray;
+
+    .line 13
+    invoke-virtual {p1, v3}, Landroid/util/SparseArray;->valueAt(I)Ljava/lang/Object;
+
+    .line 16
+    move-result-object p1
+
+    .line 17
+    :goto_0
+    check-cast p1, Landroidx/constraintlayout/widget/j$a;
+
+    .line 19
+    goto :goto_1
+
+    .line 20
+    :cond_1
+    iget-object p1, p0, Landroidx/constraintlayout/widget/j;->d:Landroid/util/SparseArray;
+
+    .line 22
+    invoke-virtual {p1, v0}, Landroid/util/SparseArray;->get(I)Ljava/lang/Object;
+
+    .line 25
+    move-result-object p1
+
+    .line 26
+    goto :goto_0
+
+    .line 27
+    :goto_1
+    iget v0, p0, Landroidx/constraintlayout/widget/j;->c:I
+
+    .line 29
+    if-eq v0, v2, :cond_2
+
+    .line 31
+    iget-object v2, p1, Landroidx/constraintlayout/widget/j$a;->b:Ljava/util/ArrayList;
+
+    .line 33
+    invoke-virtual {v2, v0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    .line 36
+    move-result-object v0
+
+    .line 37
+    check-cast v0, Landroidx/constraintlayout/widget/j$b;
+
+    .line 39
+    invoke-virtual {v0, p2, p3}, Landroidx/constraintlayout/widget/j$b;->a(FF)Z
+
+    .line 42
+    move-result v0
+
+    .line 43
+    if-eqz v0, :cond_2
+
+    .line 45
+    return v3
+
+    .line 46
+    :cond_2
+    iget v0, p0, Landroidx/constraintlayout/widget/j;->c:I
+
+    .line 48
+    invoke-virtual {p1, p2, p3}, Landroidx/constraintlayout/widget/j$a;->b(FF)I
+
+    .line 51
+    move-result p1
+
+    .line 52
+    if-ne v0, p1, :cond_3
+
+    .line 54
+    return v3
+
+    .line 55
+    :cond_3
+    return v1
+.end method
+
+.method public d(Landroidx/constraintlayout/widget/g;)V
+    .locals 0
+
+    .prologue
+    .line 1
+    iput-object p1, p0, Landroidx/constraintlayout/widget/j;->e:Landroidx/constraintlayout/widget/g;
+
+    .line 3
+    return-void
+.end method
+
+.method public e(III)I
+    .locals 1
+
+    .prologue
+    .line 1
+    int-to-float p2, p2
+
+    .line 2
+    int-to-float p3, p3
+
+    .line 3
+    const/4 v0, -0x1
+
+    .line 4
+    invoke-virtual {p0, v0, p1, p2, p3}, Landroidx/constraintlayout/widget/j;->f(IIFF)I
+
+    .line 7
+    move-result p1
+
+    .line 8
+    return p1
+.end method
+
+.method public f(IIFF)I
+    .locals 2
+
+    .prologue
+    .line 1
+    const/4 v0, -0x1
+
+    .line 2
+    if-ne p1, p2, :cond_5
+
+    .line 4
+    if-ne p2, v0, :cond_0
+
+    .line 6
+    iget-object p2, p0, Landroidx/constraintlayout/widget/j;->d:Landroid/util/SparseArray;
+
+    .line 8
+    const/4 v1, 0x0
+
+    .line 9
+    invoke-virtual {p2, v1}, Landroid/util/SparseArray;->valueAt(I)Ljava/lang/Object;
+
+    .line 12
+    move-result-object p2
+
+    .line 13
+    check-cast p2, Landroidx/constraintlayout/widget/j$a;
+
+    .line 15
+    goto :goto_0
+
+    .line 16
+    :cond_0
+    iget-object p2, p0, Landroidx/constraintlayout/widget/j;->d:Landroid/util/SparseArray;
+
+    .line 18
+    iget v1, p0, Landroidx/constraintlayout/widget/j;->b:I
+
+    .line 20
+    invoke-virtual {p2, v1}, Landroid/util/SparseArray;->get(I)Ljava/lang/Object;
+
+    .line 23
+    move-result-object p2
+
+    .line 24
+    check-cast p2, Landroidx/constraintlayout/widget/j$a;
+
+    .line 26
+    :goto_0
+    if-nez p2, :cond_1
+
+    .line 28
+    return v0
+
+    .line 29
+    :cond_1
+    iget v1, p0, Landroidx/constraintlayout/widget/j;->c:I
+
+    .line 31
+    if-eq v1, v0, :cond_2
+
+    .line 33
+    iget-object v1, p2, Landroidx/constraintlayout/widget/j$a;->b:Ljava/util/ArrayList;
+
+    .line 35
+    invoke-virtual {v1, p1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    .line 38
+    move-result-object v1
+
+    .line 39
+    check-cast v1, Landroidx/constraintlayout/widget/j$b;
+
+    .line 41
+    invoke-virtual {v1, p3, p4}, Landroidx/constraintlayout/widget/j$b;->a(FF)Z
+
+    .line 44
+    move-result v1
+
+    .line 45
+    if-eqz v1, :cond_2
+
+    .line 47
+    goto :goto_1
+
+    .line 48
+    :cond_2
+    invoke-virtual {p2, p3, p4}, Landroidx/constraintlayout/widget/j$a;->b(FF)I
+
+    .line 51
+    move-result p3
+
+    .line 52
+    if-ne p1, p3, :cond_3
+
+    .line 54
+    :goto_1
+    return p1
+
+    .line 55
+    :cond_3
+    if-ne p3, v0, :cond_4
+
+    .line 57
+    iget p1, p2, Landroidx/constraintlayout/widget/j$a;->c:I
+
+    .line 59
+    return p1
+
+    .line 60
+    :cond_4
+    iget-object p1, p2, Landroidx/constraintlayout/widget/j$a;->b:Ljava/util/ArrayList;
+
+    .line 62
+    invoke-virtual {p1, p3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    .line 65
+    move-result-object p1
+
+    .line 66
+    check-cast p1, Landroidx/constraintlayout/widget/j$b;
+
+    .line 68
+    iget p1, p1, Landroidx/constraintlayout/widget/j$b;->f:I
+
+    .line 70
+    return p1
+
+    .line 71
+    :cond_5
+    iget-object p1, p0, Landroidx/constraintlayout/widget/j;->d:Landroid/util/SparseArray;
+
+    .line 73
+    invoke-virtual {p1, p2}, Landroid/util/SparseArray;->get(I)Ljava/lang/Object;
+
+    .line 76
+    move-result-object p1
+
+    .line 77
+    check-cast p1, Landroidx/constraintlayout/widget/j$a;
+
+    .line 79
+    if-nez p1, :cond_6
+
+    .line 81
+    return v0
+
+    .line 82
+    :cond_6
+    invoke-virtual {p1, p3, p4}, Landroidx/constraintlayout/widget/j$a;->b(FF)I
+
+    .line 85
+    move-result p2
+
+    .line 86
+    if-ne p2, v0, :cond_7
+
+    .line 88
+    iget p1, p1, Landroidx/constraintlayout/widget/j$a;->c:I
+
+    .line 90
+    return p1
+
+    .line 91
+    :cond_7
+    iget-object p1, p1, Landroidx/constraintlayout/widget/j$a;->b:Ljava/util/ArrayList;
+
+    .line 93
+    invoke-virtual {p1, p2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    .line 96
+    move-result-object p1
+
+    .line 97
+    check-cast p1, Landroidx/constraintlayout/widget/j$b;
+
+    .line 99
+    iget p1, p1, Landroidx/constraintlayout/widget/j$b;->f:I
+
+    .line 101
+    return p1
+.end method

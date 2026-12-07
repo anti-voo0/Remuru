@@ -1,0 +1,23 @@
+package com.google.android.libraries.places.widget.internal.placedetails;
+
+import com.google.android.libraries.places.api.model.Place;
+import kotlin.Unit;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.FunctionReferenceImpl;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: com.google.android.libraries.places:places@@5.0.0 */
+/* JADX INFO: loaded from: classes4.dex */
+final /* synthetic */ class zzc extends FunctionReferenceImpl implements Function1 {
+    zzc(Object obj) {
+        super(1, obj, zzf.class, "updateUi", "updateUi(Lcom/google/android/libraries/places/api/model/Place;)V", 0);
+    }
+
+    @Override // kotlin.jvm.functions.Function1
+    public final /* bridge */ /* synthetic */ Object invoke(Object obj) {
+        Place p02 = (Place) obj;
+        Intrinsics.p(p02, "p0");
+        zzf.zza((zzf) this.receiver, p02);
+        return Unit.f107790a;
+    }
+}

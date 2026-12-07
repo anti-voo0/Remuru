@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="24.0dip" android:width="24.0dip" android:viewportWidth="24.0" android:viewportHeight="24.0"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <path android:fillColor="#ffa4a8b3" android:pathData="M12.5,1.029C13.072,1.029 13.6,1.334 13.886,1.829C14.171,2.324 14.171,2.934 13.886,3.429C13.6,3.924 13.072,4.229 12.5,4.229C8.208,4.229 4.729,7.708 4.729,12C4.729,16.292 8.208,19.771 12.5,19.771C16.792,19.771 20.271,16.292 20.271,12C20.271,11.116 20.988,10.4 21.871,10.4C22.755,10.4 23.471,11.116 23.471,12C23.471,18.059 18.559,22.971 12.5,22.971C6.441,22.971 1.529,18.059 1.529,12C1.529,5.941 6.441,1.029 12.5,1.029Z" android:fillType="nonZero" />
+    <path android:fillColor="@drawable/$loading_spinner__0" android:pathData="M12.5,1.029C18.559,1.029 23.473,5.941 23.473,12C23.473,12.884 22.756,13.6 21.873,13.6C20.989,13.6 20.273,12.884 20.273,12C20.272,7.709 16.792,4.229 12.5,4.229C11.616,4.229 10.9,3.512 10.9,2.629C10.9,1.745 11.616,1.029 12.5,1.029Z" android:fillType="nonZero" />
+</vector>

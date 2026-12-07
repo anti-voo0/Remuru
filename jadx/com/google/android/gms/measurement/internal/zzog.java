@@ -1,0 +1,38 @@
+package com.google.android.gms.measurement.internal;
+
+import androidx.annotation.q0;
+import com.google.android.gms.internal.measurement.zzgn;
+import java.util.Map;
+
+/* JADX INFO: compiled from: com.google.android.gms:play-services-measurement@@22.1.0 */
+/* JADX INFO: loaded from: classes4.dex */
+public final class zzog {
+    private long zza;
+    private zzgn.zzj zzb;
+    private String zzc;
+    private Map<String, String> zzd;
+
+    public final long zza() {
+        return this.zza;
+    }
+
+    @q0
+    public final zzgn.zzj zzb() {
+        return this.zzb;
+    }
+
+    public final String zzc() {
+        return this.zzc;
+    }
+
+    public final Map<String, String> zzd() {
+        return this.zzd;
+    }
+
+    private zzog(long j10, zzgn.zzj zzjVar, String str, Map<String, String> map, zznt zzntVar) {
+        this.zza = j10;
+        this.zzb = zzjVar;
+        this.zzc = str;
+        this.zzd = map;
+    }
+}

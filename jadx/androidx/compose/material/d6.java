@@ -1,0 +1,12 @@
+package androidx.compose.material;
+
+import kotlin.jvm.functions.Function3;
+
+/* JADX INFO: compiled from: R8$$SyntheticClass */
+/* JADX INFO: loaded from: classes.dex */
+public final /* synthetic */ class d6 implements Function3 {
+    @Override // kotlin.jvm.functions.Function3
+    public final Object r(Object obj, Object obj2, Object obj3) {
+        return f6.f((androidx.compose.foundation.layout.f9) obj, (androidx.compose.runtime.h0) obj2, ((Integer) obj3).intValue());
+    }
+}

@@ -1,0 +1,108 @@
+.class Landroidx/core/view/r4$c;
+.super Landroidx/core/view/r4$b;
+.source "WindowInsetsControllerCompat.java"
+
+
+# annotations
+.annotation build Landroidx/annotation/x0;
+    value = 0x1a
+.end annotation
+
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/core/view/r4;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0xa
+    name = "c"
+.end annotation
+
+
+# direct methods
+.method constructor <init>(Landroid/view/Window;Landroidx/core/view/m1;)V
+    .locals 0
+
+    .prologue
+    .line 1
+    invoke-direct {p0, p1, p2}, Landroidx/core/view/r4$a;-><init>(Landroid/view/Window;Landroidx/core/view/m1;)V
+
+    .line 4
+    return-void
+.end method
+
+
+# virtual methods
+.method public e()Z
+    .locals 1
+
+    .prologue
+    .line 1
+    iget-object v0, p0, Landroidx/core/view/r4$a;->b:Landroid/view/Window;
+
+    .line 3
+    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+
+    .line 6
+    move-result-object v0
+
+    .line 7
+    invoke-virtual {v0}, Landroid/view/View;->getSystemUiVisibility()I
+
+    .line 10
+    move-result v0
+
+    .line 11
+    and-int/lit8 v0, v0, 0x10
+
+    .line 13
+    if-eqz v0, :cond_0
+
+    .line 15
+    const/4 v0, 0x1
+
+    .line 16
+    return v0
+
+    .line 17
+    :cond_0
+    const/4 v0, 0x0
+
+    .line 18
+    return v0
+.end method
+
+.method public h(Z)V
+    .locals 1
+
+    .prologue
+    .line 1
+    const/16 v0, 0x10
+
+    .line 3
+    if-eqz p1, :cond_0
+
+    .line 5
+    const/high16 p1, 0x8000000
+
+    .line 7
+    invoke-virtual {p0, p1}, Landroidx/core/view/r4$a;->q(I)V
+
+    .line 10
+    const/high16 p1, -0x80000000
+
+    .line 12
+    invoke-virtual {p0, p1}, Landroidx/core/view/r4$a;->n(I)V
+
+    .line 15
+    invoke-virtual {p0, v0}, Landroidx/core/view/r4$a;->m(I)V
+
+    .line 18
+    return-void
+
+    .line 19
+    :cond_0
+    invoke-virtual {p0, v0}, Landroidx/core/view/r4$a;->p(I)V
+
+    .line 22
+    return-void
+.end method

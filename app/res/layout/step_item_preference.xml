@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:textSize="11.0sp" android:textColor="@color/bg_100" android:gravity="center" android:id="@id/tv_step_number" android:background="@drawable/kid_gray_shape_circle" android:layout_width="16.0dip" android:layout_height="16.0dip" android:includeFontPadding="false" app:layout_constraintBottom_toBottomOf="@id/tv_step_text" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/tv_step_text" />
+    <TextView android:textSize="14.0sp" android:textColor="@color/text_300" android:id="@id/tv_step_text" android:layout_width="0.0dip" android:layout_height="wrap_content" android:includeFontPadding="false" android:layout_marginStart="6.0dip" app:fontFamily="@font/font_family_regular" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toEndOf="@id/tv_step_number" app:layout_constraintTop_toTopOf="parent" />
+</merge>

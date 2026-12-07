@@ -1,0 +1,28 @@
+package com.google.android.libraries.places.api.model;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.libraries.places.api.model.Place;
+
+/* JADX INFO: compiled from: com.google.android.libraries.places:places@@5.0.0 */
+/* JADX INFO: loaded from: classes4.dex */
+final class zzef extends zzax {
+    public static final Parcelable.Creator<zzef> CREATOR = new zzee();
+
+    zzef(Place.BooleanPlaceAttributeValue booleanPlaceAttributeValue, Place.BooleanPlaceAttributeValue booleanPlaceAttributeValue2, Place.BooleanPlaceAttributeValue booleanPlaceAttributeValue3, Place.BooleanPlaceAttributeValue booleanPlaceAttributeValue4) {
+        super(booleanPlaceAttributeValue, booleanPlaceAttributeValue2, booleanPlaceAttributeValue3, booleanPlaceAttributeValue4);
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i10) {
+        parcel.writeParcelable(getAcceptsCreditCards(), i10);
+        parcel.writeParcelable(getAcceptsDebitCards(), i10);
+        parcel.writeParcelable(getAcceptsCashOnly(), i10);
+        parcel.writeParcelable(getAcceptsNfc(), i10);
+    }
+}

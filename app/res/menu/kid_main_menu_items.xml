@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:icon="@drawable/ad_biz_feedback_icon" android:id="@id/menuFeedback" android:title="@string/ad_setting_about_feedback" app:showAsAction="ifRoom" />
+    <item android:icon="@drawable/ad_about_icon" android:id="@id/menuAbout" android:title="@string/main_ae_about" app:showAsAction="ifRoom" />
+    <item android:icon="@drawable/ad_biz_logout" android:id="@id/menuLogout" android:title="@string/Parent_Setting_Unbind_Title" app:showAsAction="ifRoom" />
+</menu>

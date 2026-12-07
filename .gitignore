@@ -1,0 +1,13 @@
+# Original APK staging (canonical copy lives on branch `main`)
+apk/
+
+# apktool build output
+build/
+
+# python
+__pycache__/
+*.pyc
+
+# editor noise
+*.swp
+.DS_Store

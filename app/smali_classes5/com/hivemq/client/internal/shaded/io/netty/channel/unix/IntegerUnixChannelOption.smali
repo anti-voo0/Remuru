@@ -1,0 +1,26 @@
+.class public final Lcom/hivemq/client/internal/shaded/io/netty/channel/unix/IntegerUnixChannelOption;
+.super Lcom/hivemq/client/internal/shaded/io/netty/channel/unix/GenericUnixChannelOption;
+.source "IntegerUnixChannelOption.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lcom/hivemq/client/internal/shaded/io/netty/channel/unix/GenericUnixChannelOption<",
+        "Ljava/lang/Integer;",
+        ">;"
+    }
+.end annotation
+
+
+# direct methods
+.method public constructor <init>(Ljava/lang/String;II)V
+    .locals 0
+
+    .prologue
+    .line 1
+    invoke-direct {p0, p1, p2, p3}, Lcom/hivemq/client/internal/shaded/io/netty/channel/unix/GenericUnixChannelOption;-><init>(Ljava/lang/String;II)V
+
+    .line 4
+    return-void
+.end method

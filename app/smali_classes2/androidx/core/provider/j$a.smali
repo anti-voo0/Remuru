@@ -1,0 +1,93 @@
+.class Landroidx/core/provider/j$a;
+.super Ljava/lang/Object;
+.source "SelfDestructiveThread.java"
+
+# interfaces
+.implements Landroid/os/Handler$Callback;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/core/provider/j;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x0
+    name = null
+.end annotation
+
+
+# instance fields
+.field final synthetic a:Landroidx/core/provider/j;
+
+
+# direct methods
+.method constructor <init>(Landroidx/core/provider/j;)V
+    .locals 0
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010
+        }
+        names = {
+            null
+        }
+    .end annotation
+
+    .prologue
+    .line 1
+    iput-object p1, p0, Landroidx/core/provider/j$a;->a:Landroidx/core/provider/j;
+
+    .line 3
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 6
+    return-void
+.end method
+
+
+# virtual methods
+.method public handleMessage(Landroid/os/Message;)Z
+    .locals 2
+
+    .prologue
+    .line 1
+    iget v0, p1, Landroid/os/Message;->what:I
+
+    .line 3
+    const/4 v1, 0x1
+
+    .line 4
+    if-eqz v0, :cond_1
+
+    .line 6
+    if-eq v0, v1, :cond_0
+
+    .line 8
+    return v1
+
+    .line 9
+    :cond_0
+    iget-object v0, p0, Landroidx/core/provider/j$a;->a:Landroidx/core/provider/j;
+
+    .line 11
+    iget-object p1, p1, Landroid/os/Message;->obj:Ljava/lang/Object;
+
+    .line 13
+    check-cast p1, Ljava/lang/Runnable;
+
+    .line 15
+    invoke-virtual {v0, p1}, Landroidx/core/provider/j;->d(Ljava/lang/Runnable;)V
+
+    .line 18
+    return v1
+
+    .line 19
+    :cond_1
+    iget-object p1, p0, Landroidx/core/provider/j$a;->a:Landroidx/core/provider/j;
+
+    .line 21
+    invoke-virtual {p1}, Landroidx/core/provider/j;->c()V
+
+    .line 24
+    return v1
+.end method

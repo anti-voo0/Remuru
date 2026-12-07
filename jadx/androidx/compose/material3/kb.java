@@ -1,0 +1,36 @@
+package androidx.compose.material3;
+
+import java.util.Locale;
+import kotlin.Metadata;
+import kotlin.ranges.IntRange;
+
+/* JADX INFO: compiled from: DateRangePicker.kt */
+/* JADX INFO: loaded from: classes.dex */
+@androidx.compose.runtime.a9
+@Metadata(d1 = {"\u0000<\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\bg\u0018\u00002\u00020\u0001J#\u0010\u0006\u001a\u00020\u00052\b\u0010\u0003\u001a\u0004\u0018\u00010\u00022\b\u0010\u0004\u001a\u0004\u0018\u00010\u0002H&¢\u0006\u0004\b\u0006\u0010\u0007R\u0016\u0010\n\u001a\u0004\u0018\u00010\u00028&X¦\u0004¢\u0006\u0006\u001a\u0004\b\b\u0010\tR\u0016\u0010\f\u001a\u0004\u0018\u00010\u00028&X¦\u0004¢\u0006\u0006\u001a\u0004\b\u000b\u0010\tR\u001c\u0010\u0011\u001a\u00020\u00028&@&X¦\u000e¢\u0006\f\u001a\u0004\b\r\u0010\u000e\"\u0004\b\u000f\u0010\u0010R\u001c\u0010\u0017\u001a\u00020\u00128&@&X¦\u000e¢\u0006\f\u001a\u0004\b\u0013\u0010\u0014\"\u0004\b\u0015\u0010\u0016R\u0014\u0010\u001b\u001a\u00020\u00188&X¦\u0004¢\u0006\u0006\u001a\u0004\b\u0019\u0010\u001aR\u0014\u0010\u001f\u001a\u00020\u001c8&X¦\u0004¢\u0006\u0006\u001a\u0004\b\u001d\u0010\u001eR\u0018\u0010$\u001a\u00060 j\u0002`!8&X¦\u0004¢\u0006\u0006\u001a\u0004\b\"\u0010#ø\u0001\u0000\u0082\u0002\u0006\n\u0004\b!0\u0001¨\u0006%À\u0006\u0001"}, d2 = {"Landroidx/compose/material3/kb;", "", "", "startDateMillis", "endDateMillis", "", "i", "(Ljava/lang/Long;Ljava/lang/Long;)V", "k", "()Ljava/lang/Long;", "selectedStartDateMillis", "h", "selectedEndDateMillis", "f", "()J", "a", "(J)V", "displayedMonthMillis", "Landroidx/compose/material3/hd;", "e", "()I", "d", "(I)V", "displayMode", "Lkotlin/ranges/IntRange;", "c", "()Lkotlin/ranges/IntRange;", "yearRange", "Landroidx/compose/material3/xw;", "b", "()Landroidx/compose/material3/xw;", "selectableDates", "Ljava/util/Locale;", "Landroidx/compose/material3/CalendarLocale;", "getLocale", "()Ljava/util/Locale;", "locale", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
+public interface kb {
+    void a(long j10);
+
+    @qd.l
+    xw b();
+
+    @qd.l
+    IntRange c();
+
+    void d(int i10);
+
+    int e();
+
+    long f();
+
+    @qd.l
+    Locale getLocale();
+
+    @qd.m
+    Long h();
+
+    void i(@qd.m Long l10, @qd.m Long l11);
+
+    @qd.m
+    Long k();
+}

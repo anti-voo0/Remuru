@@ -1,0 +1,469 @@
+.class public final Landroidx/compose/material3/ss;
+.super Ljava/lang/Object;
+.source "RadioButton.kt"
+
+
+# annotations
+.annotation build Landroidx/compose/runtime/internal/y0;
+    parameters = 0x1
+.end annotation
+
+.annotation system Ldalvik/annotation/SourceDebugExtension;
+    value = "SMAP\nRadioButton.kt\nKotlin\n*S Kotlin\n*F\n+ 1 RadioButton.kt\nandroidx/compose/material3/RadioButtonDefaults\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,267:1\n1#2:268\n*E\n"
+.end annotation
+
+.annotation runtime Lkotlin/Metadata;
+    d1 = {
+        "\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0008\u0002\n\u0002\u0018\u0002\n\u0002\u0008\u0002\n\u0002\u0018\u0002\n\u0002\u0008\u0006\n\u0002\u0018\u0002\n\u0002\u0008\u0004\u0008\u00c7\u0002\u0018\u00002\u00020\u0001B\t\u0008\u0002\u00a2\u0006\u0004\u0008\u0002\u0010\u0003J\u000f\u0010\u0005\u001a\u00020\u0004H\u0007\u00a2\u0006\u0004\u0008\u0005\u0010\u0006J7\u0010\u000c\u001a\u00020\u00042\u0008\u0008\u0002\u0010\u0008\u001a\u00020\u00072\u0008\u0008\u0002\u0010\t\u001a\u00020\u00072\u0008\u0008\u0002\u0010\n\u001a\u00020\u00072\u0008\u0008\u0002\u0010\u000b\u001a\u00020\u0007H\u0007\u00a2\u0006\u0004\u0008\u000c\u0010\rR\u0018\u0010\u0011\u001a\u00020\u0004*\u00020\u000e8@X\u0080\u0004\u00a2\u0006\u0006\u001a\u0004\u0008\u000f\u0010\u0010\u00a8\u0006\u0012"
+    }
+    d2 = {
+        "Landroidx/compose/material3/ss;",
+        "",
+        "<init>",
+        "()V",
+        "Landroidx/compose/material3/rs;",
+        "a",
+        "(Landroidx/compose/runtime/h0;I)Landroidx/compose/material3/rs;",
+        "Landroidx/compose/ui/graphics/h2;",
+        "selectedColor",
+        "unselectedColor",
+        "disabledSelectedColor",
+        "disabledUnselectedColor",
+        "b",
+        "(JJJJLandroidx/compose/runtime/h0;II)Landroidx/compose/material3/rs;",
+        "Landroidx/compose/material3/o6;",
+        "c",
+        "(Landroidx/compose/material3/o6;)Landroidx/compose/material3/rs;",
+        "defaultRadioButtonColors",
+        "material3"
+    }
+    k = 0x1
+    mv = {
+        0x2,
+        0x0,
+        0x0
+    }
+    xi = 0x30
+.end annotation
+
+.annotation build Lkotlin/jvm/internal/SourceDebugExtension;
+    value = {
+        "SMAP\nRadioButton.kt\nKotlin\n*S Kotlin\n*F\n+ 1 RadioButton.kt\nandroidx/compose/material3/RadioButtonDefaults\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,267:1\n1#2:268\n*E\n"
+    }
+.end annotation
+
+
+# static fields
+.field public static final a:Landroidx/compose/material3/ss;
+    .annotation build Lqd/l;
+    .end annotation
+.end field
+
+.field public static final b:I
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    .prologue
+    .line 1
+    new-instance v0, Landroidx/compose/material3/ss;
+
+    .line 3
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    .line 6
+    sput-object v0, Landroidx/compose/material3/ss;->a:Landroidx/compose/material3/ss;
+
+    .line 8
+    return-void
+.end method
+
+.method private constructor <init>()V
+    .locals 0
+
+    .prologue
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 4
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(Landroidx/compose/runtime/h0;I)Landroidx/compose/material3/rs;
+    .locals 3
+    .param p1    # Landroidx/compose/runtime/h0;
+        .annotation build Lqd/m;
+        .end annotation
+    .end param
+    .annotation build Landroidx/compose/runtime/q;
+    .end annotation
+
+    .annotation build Lqd/l;
+    .end annotation
+
+    .prologue
+    .line 1
+    invoke-static {}, Landroidx/compose/runtime/j0;->G()Z
+
+    .line 4
+    move-result v0
+
+    .line 5
+    if-eqz v0, :cond_0
+
+    .line 7
+    const/4 v0, -0x1
+
+    .line 8
+    const-string v1, "androidx.compose.material3.RadioButtonDefaults.colors (RadioButton.kt:135)"
+
+    .line 10
+    const v2, -0x4705db32
+
+    .line 13
+    invoke-static {v2, p2, v0, v1}, Landroidx/compose/runtime/j0;->Q(IIILjava/lang/String;)V
+
+    .line 16
+    :cond_0
+    sget-object p2, Landroidx/compose/material3/qj;->a:Landroidx/compose/material3/qj;
+
+    .line 18
+    const/4 v0, 0x6
+
+    .line 19
+    invoke-virtual {p2, p1, v0}, Landroidx/compose/material3/qj;->a(Landroidx/compose/runtime/h0;I)Landroidx/compose/material3/o6;
+
+    .line 22
+    move-result-object p1
+
+    .line 23
+    invoke-virtual {p0, p1}, Landroidx/compose/material3/ss;->c(Landroidx/compose/material3/o6;)Landroidx/compose/material3/rs;
+
+    .line 26
+    move-result-object p1
+
+    .line 27
+    invoke-static {}, Landroidx/compose/runtime/j0;->G()Z
+
+    .line 30
+    move-result p2
+
+    .line 31
+    if-eqz p2, :cond_1
+
+    .line 33
+    invoke-static {}, Landroidx/compose/runtime/j0;->P()V
+
+    .line 36
+    :cond_1
+    return-object p1
+.end method
+
+.method public final b(JJJJLandroidx/compose/runtime/h0;II)Landroidx/compose/material3/rs;
+    .locals 4
+    .param p9    # Landroidx/compose/runtime/h0;
+        .annotation build Lqd/m;
+        .end annotation
+    .end param
+    .annotation build Landroidx/compose/runtime/q;
+    .end annotation
+
+    .annotation build Lqd/l;
+    .end annotation
+
+    .prologue
+    .line 1
+    and-int/lit8 v0, p11, 0x1
+
+    .line 3
+    if-eqz v0, :cond_0
+
+    .line 5
+    sget-object p1, Landroidx/compose/ui/graphics/h2;->b:Landroidx/compose/ui/graphics/h2$a;
+
+    .line 7
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 10
+    invoke-static {}, Landroidx/compose/ui/graphics/h2;->k()J
+
+    .line 13
+    move-result-wide p1
+
+    .line 14
+    :cond_0
+    and-int/lit8 v0, p11, 0x2
+
+    .line 16
+    if-eqz v0, :cond_1
+
+    .line 18
+    sget-object p3, Landroidx/compose/ui/graphics/h2;->b:Landroidx/compose/ui/graphics/h2$a;
+
+    .line 20
+    invoke-virtual {p3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 23
+    invoke-static {}, Landroidx/compose/ui/graphics/h2;->k()J
+
+    .line 26
+    move-result-wide p3
+
+    .line 27
+    :cond_1
+    and-int/lit8 v0, p11, 0x4
+
+    .line 29
+    if-eqz v0, :cond_2
+
+    .line 31
+    sget-object p5, Landroidx/compose/ui/graphics/h2;->b:Landroidx/compose/ui/graphics/h2$a;
+
+    .line 33
+    invoke-virtual {p5}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 36
+    invoke-static {}, Landroidx/compose/ui/graphics/h2;->k()J
+
+    .line 39
+    move-result-wide p5
+
+    .line 40
+    :cond_2
+    and-int/lit8 p11, p11, 0x8
+
+    .line 42
+    if-eqz p11, :cond_3
+
+    .line 44
+    sget-object p7, Landroidx/compose/ui/graphics/h2;->b:Landroidx/compose/ui/graphics/h2$a;
+
+    .line 46
+    invoke-virtual {p7}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 49
+    invoke-static {}, Landroidx/compose/ui/graphics/h2;->k()J
+
+    .line 52
+    move-result-wide p7
+
+    .line 53
+    :cond_3
+    invoke-static {}, Landroidx/compose/runtime/j0;->G()Z
+
+    .line 56
+    move-result p11
+
+    .line 57
+    if-eqz p11, :cond_4
+
+    .line 59
+    const/4 p11, -0x1
+
+    .line 60
+    const-string v0, "androidx.compose.material3.RadioButtonDefaults.colors (RadioButton.kt:155)"
+
+    .line 62
+    const v1, -0x14ed1a26
+
+    .line 65
+    invoke-static {v1, p10, p11, v0}, Landroidx/compose/runtime/j0;->Q(IIILjava/lang/String;)V
+
+    .line 68
+    :cond_4
+    sget-object p10, Landroidx/compose/material3/qj;->a:Landroidx/compose/material3/qj;
+
+    .line 70
+    const/4 p11, 0x6
+
+    .line 71
+    invoke-virtual {p10, p9, p11}, Landroidx/compose/material3/qj;->a(Landroidx/compose/runtime/h0;I)Landroidx/compose/material3/o6;
+
+    .line 74
+    move-result-object p9
+
+    .line 75
+    invoke-virtual {p0, p9}, Landroidx/compose/material3/ss;->c(Landroidx/compose/material3/o6;)Landroidx/compose/material3/rs;
+
+    .line 78
+    move-result-object p9
+
+    .line 79
+    move-wide p10, p7
+
+    .line 80
+    move-wide v2, p3
+
+    .line 81
+    move-object p3, p9
+
+    .line 82
+    move-wide p8, p5
+
+    .line 83
+    move-wide p4, p1
+
+    .line 84
+    move-wide p6, v2
+
+    .line 85
+    invoke-virtual/range {p3 .. p11}, Landroidx/compose/material3/rs;->a(JJJJ)Landroidx/compose/material3/rs;
+
+    .line 88
+    move-result-object p1
+
+    .line 89
+    invoke-static {}, Landroidx/compose/runtime/j0;->G()Z
+
+    .line 92
+    move-result p2
+
+    .line 93
+    if-eqz p2, :cond_5
+
+    .line 95
+    invoke-static {}, Landroidx/compose/runtime/j0;->P()V
+
+    .line 98
+    :cond_5
+    return-object p1
+.end method
+
+.method public final c(Landroidx/compose/material3/o6;)Landroidx/compose/material3/rs;
+    .locals 17
+    .param p1    # Landroidx/compose/material3/o6;
+        .annotation build Lqd/l;
+        .end annotation
+    .end param
+    .annotation build Lqd/l;
+    .end annotation
+
+    .prologue
+    .line 1
+    move-object/from16 v0, p1
+
+    .line 3
+    invoke-virtual {v0}, Landroidx/compose/material3/o6;->O()Landroidx/compose/material3/rs;
+
+    .line 6
+    move-result-object v1
+
+    .line 7
+    if-nez v1, :cond_0
+
+    .line 9
+    new-instance v2, Landroidx/compose/material3/rs;
+
+    .line 11
+    sget-object v1, Lc0/d2;->a:Lc0/d2;
+
+    .line 13
+    invoke-virtual {v1}, Lc0/d2;->f()Lc0/u;
+
+    .line 16
+    move-result-object v3
+
+    .line 17
+    invoke-static {v0, v3}, Landroidx/compose/material3/r6;->o(Landroidx/compose/material3/o6;Lc0/u;)J
+
+    .line 20
+    move-result-wide v3
+
+    .line 21
+    invoke-virtual {v1}, Lc0/d2;->k()Lc0/u;
+
+    .line 24
+    move-result-object v5
+
+    .line 25
+    invoke-static {v0, v5}, Landroidx/compose/material3/r6;->o(Landroidx/compose/material3/o6;Lc0/u;)J
+
+    .line 28
+    move-result-wide v5
+
+    .line 29
+    invoke-virtual {v1}, Lc0/d2;->a()Lc0/u;
+
+    .line 32
+    move-result-object v7
+
+    .line 33
+    invoke-static {v0, v7}, Landroidx/compose/material3/r6;->o(Landroidx/compose/material3/o6;Lc0/u;)J
+
+    .line 36
+    move-result-wide v8
+
+    .line 37
+    const/16 v14, 0xe
+
+    .line 39
+    const/4 v15, 0x0
+
+    .line 40
+    const v10, 0x3ec28f5c    # 0.38f
+
+    .line 43
+    const/4 v11, 0x0
+
+    .line 44
+    const/4 v12, 0x0
+
+    .line 45
+    const/4 v13, 0x0
+
+    .line 46
+    invoke-static/range {v8 .. v15}, Landroidx/compose/ui/graphics/h2;->w(JFFFFILjava/lang/Object;)J
+
+    .line 49
+    move-result-wide v7
+
+    .line 50
+    invoke-virtual {v1}, Lc0/d2;->b()Lc0/u;
+
+    .line 53
+    move-result-object v1
+
+    .line 54
+    invoke-static {v0, v1}, Landroidx/compose/material3/r6;->o(Landroidx/compose/material3/o6;Lc0/u;)J
+
+    .line 57
+    move-result-wide v9
+
+    .line 58
+    const/16 v15, 0xe
+
+    .line 60
+    const/16 v16, 0x0
+
+    .line 62
+    const v11, 0x3ec28f5c    # 0.38f
+
+    .line 65
+    const/4 v14, 0x0
+
+    .line 66
+    invoke-static/range {v9 .. v16}, Landroidx/compose/ui/graphics/h2;->w(JFFFFILjava/lang/Object;)J
+
+    .line 69
+    move-result-wide v9
+
+    .line 70
+    const/4 v11, 0x0
+
+    .line 71
+    invoke-direct/range {v2 .. v11}, Landroidx/compose/material3/rs;-><init>(JJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    .line 74
+    invoke-virtual {v0, v2}, Landroidx/compose/material3/o6;->G1(Landroidx/compose/material3/rs;)V
+
+    .line 77
+    return-object v2
+
+    .line 78
+    :cond_0
+    return-object v1
+.end method

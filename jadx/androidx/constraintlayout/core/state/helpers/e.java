@@ -1,0 +1,9 @@
+package androidx.constraintlayout.core.state.helpers;
+
+/* JADX INFO: compiled from: Facade.java */
+/* JADX INFO: loaded from: classes2.dex */
+public interface e {
+    androidx.constraintlayout.core.widgets.e a();
+
+    void apply();
+}
