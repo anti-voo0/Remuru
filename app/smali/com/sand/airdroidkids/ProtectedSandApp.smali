@@ -1,9 +1,14 @@
 .class public Lcom/sand/airdroidkids/ProtectedSandApp;
 .super Landroid/app/Application;
+.implements Ljava/lang/Thread$UncaughtExceptionHandler;
 
 
 # static fields
 .field private static a:Ljava/lang/Object;
+
+.field private static diagInstalled:Z
+
+.field private static previousHandler:Ljava/lang/Thread$UncaughtExceptionHandler;
 
 
 # direct methods
@@ -610,7 +615,7 @@
 
     invoke-super {p0, p1}, Landroid/app/Application;->attachBaseContext(Landroid/content/Context;)V
 
-    invoke-static {}, Lcom/sand/airdroidkids/RemuruDiagHandler;->install()V
+    invoke-static {}, Lcom/sand/airdroidkids/ProtectedSandApp;->install()V
 
     invoke-direct {p0}, Lcom/sand/airdroidkids/ProtectedSandApp;->b()V
 
@@ -658,7 +663,7 @@
 
     invoke-super {p0}, Landroid/app/Application;->onCreate()V
 
-    invoke-static {}, Lcom/sand/airdroidkids/RemuruDiagHandler;->install()V
+    invoke-static {}, Lcom/sand/airdroidkids/ProtectedSandApp;->install()V
 
     const-string v0, "onCreate"
 
@@ -721,12 +726,32 @@
 .end method
 
 # static void writeDiag(String stage, String detail)
-# Appends one timestamped line to getFilesDir()/remuru-diag.txt.
-# Never throws - diagnostics must not affect app behaviour.
+# Mirrors one line to logcat (tag RemuruDiag) AND appends it to
+# getFilesDir()/remuru-diag.txt. Never throws.
 .method public static writeDiag(Ljava/lang/String;Ljava/lang/String;)V
     .locals 6
 
     :try_start_w
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v3, ": "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v3, "RemuruDiag"
+
+    invoke-static {v3, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
     sget-object v0, Lcom/sand/airdroidkids/ProtectedSandApp;->a:Ljava/lang/Object;
 
     if-eqz v0, :end_w
@@ -880,4 +905,112 @@
     move-result-object v0
 
     return-object v0
+.end method
+
+# static void install() - register ProtectedSandApp as the default
+# uncaught-exception handler (records every Java crash to logcat+file).
+.method public static declared-synchronized install()V
+    .locals 3
+
+    sget-boolean v0, Lcom/sand/airdroidkids/ProtectedSandApp;->diagInstalled:Z
+
+    if-nez v0, :do_install
+
+    return-void
+
+    :do_install
+    const/4 v0, 0x1
+
+    sput-boolean v0, Lcom/sand/airdroidkids/ProtectedSandApp;->diagInstalled:Z
+
+    invoke-static {}, Ljava/lang/Thread;->getDefaultUncaughtExceptionHandler()Ljava/lang/Thread$UncaughtExceptionHandler;
+
+    move-result-object v0
+
+    sput-object v0, Lcom/sand/airdroidkids/ProtectedSandApp;->previousHandler:Ljava/lang/Thread$UncaughtExceptionHandler;
+
+    sget-object v0, Lcom/sand/airdroidkids/ProtectedSandApp;->a:Ljava/lang/Object;
+
+    if-eqz v0, :skip
+
+    check-cast v0, Lcom/sand/airdroidkids/ProtectedSandApp;
+
+    invoke-static {v0}, Ljava/lang/Thread;->setDefaultUncaughtExceptionHandler(Ljava/lang/Thread$UncaughtExceptionHandler;)V
+
+    :skip
+    return-void
+.end method
+
+# void uncaughtException(Thread, Throwable) - log full trace, persist it,
+# then delegate to the original handler so system behaviour is unchanged.
+.method public uncaughtException(Ljava/lang/Thread;Ljava/lang/Throwable;)V
+    .locals 3
+
+    :try_start_u
+    const-string v0, "RemuruDiag"
+
+    const-string v1, "FATAL EXCEPTION captured"
+
+    invoke-static {v0, v1, p2}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "CRASH on thread "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p1}, Ljava/lang/Thread;->getName()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, "\n"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-static {p2}, Landroid/util/Log;->getStackTraceString(Ljava/lang/Throwable;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "CRASH"
+
+    invoke-static {v1, v0}, Lcom/sand/airdroidkids/ProtectedSandApp;->writeDiag(Ljava/lang/String;Ljava/lang/String;)V
+    :try_end_u
+    .catch Ljava/lang/Throwable; {:try_start_u .. :try_end_u} :catch_u
+
+    goto :delegate
+
+    :catch_u
+    move-exception v0
+
+    :delegate
+    sget-object v0, Lcom/sand/airdroidkids/ProtectedSandApp;->previousHandler:Ljava/lang/Thread$UncaughtExceptionHandler;
+
+    if-eqz v0, :no_prev
+
+    invoke-interface {v0, p1, p2}, Ljava/lang/Thread$UncaughtExceptionHandler;->uncaughtException(Ljava/lang/Thread;Ljava/lang/Throwable;)V
+
+    return-void
+
+    :no_prev
+    invoke-static {}, Landroid/os/Process;->myPid()I
+
+    move-result v0
+
+    invoke-static {v0}, Landroid/os/Process;->killProcess(I)V
+
+    const/16 v0, 0xa
+
+    invoke-static {v0}, Ljava/lang/System;->exit(I)V
+
+    return-void
 .end method

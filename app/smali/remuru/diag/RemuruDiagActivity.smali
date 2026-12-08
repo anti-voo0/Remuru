@@ -1,4 +1,4 @@
-.class public Lcom/sand/airdroidkids/RemuruDiagActivity;
+.class public Lremuru/diag/RemuruDiagActivity;
 .super Landroid/app/Activity;
 
 
@@ -27,7 +27,7 @@
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     :try_start_f
-    invoke-virtual {p0}, Lcom/sand/airdroidkids/RemuruDiagActivity;->getFilesDir()Ljava/io/File;
+    invoke-virtual {p0}, Lremuru/diag/RemuruDiagActivity;->getFilesDir()Ljava/io/File;
 
     move-result-object v1
 
@@ -114,7 +114,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {p0}, Lcom/sand/airdroidkids/RemuruDiagActivity;->getClassLoader()Ljava/lang/ClassLoader;
+    invoke-virtual {p0}, Lremuru/diag/RemuruDiagActivity;->getClassLoader()Ljava/lang/ClassLoader;
 
     move-result-object v1
 
@@ -128,7 +128,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {p0}, Lcom/sand/airdroidkids/RemuruDiagActivity;->getApplicationInfo()Landroid/content/pm/ApplicationInfo;
+    invoke-virtual {p0}, Lremuru/diag/RemuruDiagActivity;->getApplicationInfo()Landroid/content/pm/ApplicationInfo;
 
     move-result-object v1
 
@@ -137,11 +137,11 @@
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     :try_start_i
-    invoke-virtual {p0}, Lcom/sand/airdroidkids/RemuruDiagActivity;->getPackageManager()Landroid/content/pm/PackageManager;
+    invoke-virtual {p0}, Lremuru/diag/RemuruDiagActivity;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object v1
 
-    invoke-virtual {p0}, Lcom/sand/airdroidkids/RemuruDiagActivity;->getPackageName()Ljava/lang/String;
+    invoke-virtual {p0}, Lremuru/diag/RemuruDiagActivity;->getPackageName()Ljava/lang/String;
 
     move-result-object v2
 
@@ -178,11 +178,11 @@
 
     :inst_done
     :try_start_s
-    invoke-virtual {p0}, Lcom/sand/airdroidkids/RemuruDiagActivity;->getPackageManager()Landroid/content/pm/PackageManager;
+    invoke-virtual {p0}, Lremuru/diag/RemuruDiagActivity;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object v1
 
-    invoke-virtual {p0}, Lcom/sand/airdroidkids/RemuruDiagActivity;->getPackageName()Ljava/lang/String;
+    invoke-virtual {p0}, Lremuru/diag/RemuruDiagActivity;->getPackageName()Ljava/lang/String;
 
     move-result-object v2
 
@@ -276,11 +276,11 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
 
-    invoke-virtual {p0, v0}, Lcom/sand/airdroidkids/RemuruDiagActivity;->setContentView(Landroid/view/View;)V
+    invoke-virtual {p0, v0}, Lremuru/diag/RemuruDiagActivity;->setContentView(Landroid/view/View;)V
 
     const-string v0, "Remuru Diagnostics"
 
-    invoke-virtual {p0, v0}, Lcom/sand/airdroidkids/RemuruDiagActivity;->setTitle(Ljava/lang/CharSequence;)V
+    invoke-virtual {p0, v0}, Lremuru/diag/RemuruDiagActivity;->setTitle(Ljava/lang/CharSequence;)V
 
     return-void
 .end method
