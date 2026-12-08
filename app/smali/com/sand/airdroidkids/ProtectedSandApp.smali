@@ -1221,7 +1221,7 @@
     :try_end_cached
     .catch Ljava/lang/Throwable; {:try_start_cached .. :try_end_cached} :cached_catch
 
-    goto :done_spoof
+    goto :verify_start
 
     :cached_catch
     move-exception v5
@@ -1235,6 +1235,99 @@
     move-result-object v5
 
     invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    # ---------- end-to-end self-test: what does getPackageInfo return NOW? ----------
+    :verify_start
+    :try_start_verify
+    sget-object v2, Lcom/sand/airdroidkids/ProtectedSandApp;->a:Ljava/lang/Object;
+
+    check-cast v2, Lcom/sand/airdroidkids/ProtectedSandApp;
+
+    invoke-virtual {v2}, Landroid/content/ContextWrapper;->getPackageManager()Landroid/content/pm/PackageManager;
+
+    move-result-object v3
+
+    invoke-virtual {v2}, Lcom/sand/airdroidkids/ProtectedSandApp;->getPackageName()Ljava/lang/String;
+
+    move-result-object v4
+
+    const/16 v5, 0x40
+
+    invoke-virtual {v3, v4, v5}, Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
+
+    move-result-object v5
+
+    iget-object v6, v5, Landroid/content/pm/PackageInfo;->signatures:[Landroid/content/pm/Signature;
+
+    if-eqz v6, :verify_nosig
+
+    array-length v7, v6
+
+    if-eqz v7, :verify_nosig
+
+    const/4 v7, 0x0
+
+    aget-object v6, v6, v7
+
+    invoke-virtual {v6}, Landroid/content/pm/Signature;->toByteArray()[B
+
+    move-result-object v6
+
+    const-string v7, "SHA-256"
+
+    invoke-static {v7}, Ljava/security/MessageDigest;->getInstance(Ljava/lang/String;)Ljava/security/MessageDigest;
+
+    move-result-object v7
+
+    invoke-virtual {v7, v6}, Ljava/security/MessageDigest;->update([B)V
+
+    invoke-virtual {v7}, Ljava/security/MessageDigest;->digest()[B
+
+    move-result-object v6
+
+    new-instance v7, Ljava/math/BigInteger;
+
+    const/4 v8, 0x1
+
+    invoke-direct {v7, v6, v8}, Ljava/math/BigInteger;-><init>([BI)V
+
+    const/16 v8, 0x10
+
+    invoke-virtual {v7, v8}, Ljava/math/BigInteger;->toString(I)Ljava/lang/String;
+
+    move-result-object v6
+
+    const-string v7, "sig="
+
+    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :verify_done
+
+    :verify_nosig
+    const-string v6, "sig=none"
+
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    :verify_done
+    :try_end_verify
+    .catch Ljava/lang/Throwable; {:try_start_verify .. :try_end_verify} :verify_catch
+
+    goto :done_spoof
+
+    :verify_catch
+    move-exception v6
+
+    const-string v7, "verify=FAIL:"
+
+    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v6}, Ljava/lang/Throwable;->toString()Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     :done_spoof
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
