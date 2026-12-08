@@ -1,8 +1,12 @@
 # Original APK staging (canonical copy lives on branch `main`)
 apk/
 
-# apktool build output
-build/
+# apktool build output (root build/ + apktool's app/build/ intermediates).
+# NOTE: do NOT use a bare `build/` rule — it also swallows
+# app/original/META-INF/com/android/build/gradle/app-metadata.properties
+# (an injected original-APK entry) and any other path with a `build/` segment.
+/build/
+app/build/
 
 # python
 __pycache__/
