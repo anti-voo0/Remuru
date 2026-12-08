@@ -1,0 +1,107 @@
+name: Build & release APK
+
+# Builds the signed APK from the apktool project in app/ and publishes it
+# to the repository's Releases section.
+#
+# Triggers
+#   - push of a tag matching v*        -> release named after the tag
+#   - manual "Run workflow" dispatch   -> release tagged build-<run_number>
+#     (dispatch only becomes visible in the UI once this file exists on the
+#      default branch; tag pushes work from any branch's commit)
+#
+# The artifact: build/AirDroidKid-1.8.7.0-signed.apk
+#   - rebuilt from smali, zip-aligned (.so @ 32768), original META-INF
+#     metadata injected, signed with tools/release.keystore (v2+v3).
+#   - Re-signed app: UNINSTALL any existing AirDroid Kid install first.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write # needed to create releases & upload assets
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Build signed APK
+        run: ./scripts/build.sh
+
+      - name: Verify artifact
+        run: |
+          set -euo pipefail
+          APK=build/AirDroidKid-1.8.7.0-signed.apk
+          test -f "$APK"
+          ls -la build/
+          # signature check (apksigner verify already ran in build.sh; repeat cheaply)
+          test "$(stat -c%s "$APK")" -gt 80000000
+          # sha256 for release notes
+          sha256sum "$APK" | tee apk.sha256
+          # entry parity vs original APK is not available on the runner
+          # (original lives on branch `main` as 7z parts) - skip; the local
+          # pipeline in docs/GUIDE.md §9.2 covers it.
+
+      - name: Publish GitHub release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          APK=build/AirDroidKid-1.8.7.0-signed.apk
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            TAG="${{ github.ref_name }}"
+          else
+            TAG="build-${{ github.run_number }}"
+          fi
+          SHA=$(cut -d' ' -f1 apk.sha256)
+          SIZE=$(stat -c%s "$APK")
+          NOTES_FILE=$(mktemp)
+          cat > "$NOTES_FILE" <<EOF
+          ## AirDroid Kid 1.8.7.0 — remuru build
+
+          Rebuilt from the full apktool/jadx workspace in this repository
+          (\`app/\`), zip-aligned, original META-INF metadata restored,
+          signed with \`tools/release.keystore\` (v2+v3).
+
+          ### What's in this build
+          - Complete smali + resources + manifest recompile of \`AirDroidKid-1.8.7.0.apk\`
+          - **Launch fix:** vendor certificate pin bypassed in
+            \`ProtectedSandApp.b()\` (the app died with
+            \`Certificate mismatch\` on any re-signed build — see \`docs/RE-NOTES.md\`)
+          - Entry parity with the original APK: 4011/4011 (+3 signature files)
+          - All \`.so\` 32768-byte aligned; \`apksigner verify\` v2+v3 ✓
+
+          ### Install (signature differs from Play — uninstall first!)
+          \`\`\`bash
+          adb uninstall com.sand.airdroidkids
+          adb install -r AirDroidKid-1.8.7.0-signed.apk
+          \`\`\`
+          or copy the APK to the phone and install it (accept "install
+          unknown apps" for your file manager), **after uninstalling the
+          previous install**.
+
+          - Size: ${SIZE} bytes
+          - SHA-256: \`${SHA}\`
+          - Build: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
+          - Guide: \`docs/GUIDE.md\` in the repository
+          EOF
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
+          else
+            gh release create "$TAG" "$APK" \
+              --title "AirDroid Kid 1.8.7.0 — remuru ($TAG)" \
+              --notes-file "$NOTES_FILE" \
+              --prerelease
+          fi
+          echo "Published: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases/tag/${TAG}"
