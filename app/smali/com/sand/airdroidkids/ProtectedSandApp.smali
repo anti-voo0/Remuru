@@ -1012,7 +1012,7 @@
     :try_end_ai
     .catch Ljava/lang/Throwable; {:try_start_ai .. :try_end_ai} :ai_catch
 
-    goto :pm_start
+    goto :dex_start
 
     :ai_catch
     move-exception v3
@@ -1030,6 +1030,176 @@
     const-string v3, "; "
 
     invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    # ---------- classloader dex-path spoof (Element.path + DexFile.mFileName) ----------
+    :dex_start
+    :try_start_dex
+    sget-object v1, Lcom/sand/airdroidkids/ProtectedSandApp;->a:Ljava/lang/Object;
+
+    check-cast v1, Lcom/sand/airdroidkids/ProtectedSandApp;
+
+    invoke-virtual {v1}, Landroid/content/ContextWrapper;->getClassLoader()Ljava/lang/ClassLoader;
+
+    move-result-object v1
+
+    const-string v2, "dalvik.system.BaseDexClassLoader"
+
+    invoke-static {v2}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v2
+
+    const-string v3, "pathList"
+
+    invoke-virtual {v2, v3}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v3
+
+    const/4 v4, 0x1
+
+    invoke-virtual {v3, v4}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+
+    invoke-virtual {v3, v1}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    if-eqz v1, :dex_null
+
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v2
+
+    const-string v3, "dexElements"
+
+    invoke-virtual {v2, v3}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v3
+
+    const/4 v4, 0x1
+
+    invoke-virtual {v3, v4}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+
+    invoke-virtual {v3, v1}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, [Ljava/lang/Object;
+
+    array-length v2, v1
+
+    const/4 v3, 0x0
+
+    :dex_loop
+    if-ge v3, v2, :dex_done
+
+    aget-object v4, v1, v3
+
+    invoke-virtual {v4}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v5
+
+    const-string v6, "path"
+
+    invoke-virtual {v5, v6}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v5
+
+    const/4 v6, 0x1
+
+    invoke-virtual {v5, v6}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+
+    invoke-virtual {v5, v4}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v6
+
+    if-eqz v6, :dex_file
+
+    if-nez v3, :patch_path
+
+    const-string v7, " dex0="
+
+    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    :patch_path
+    new-instance v7, Ljava/io/File;
+
+    invoke-direct {v7, p0}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v5, v4, v7}, Ljava/lang/reflect/Field;->set(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    :dex_file
+    invoke-virtual {v4}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v5
+
+    const-string v6, "dexFile"
+
+    invoke-virtual {v5, v6}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v5
+
+    const/4 v6, 0x1
+
+    invoke-virtual {v5, v6}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+
+    invoke-virtual {v5, v4}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v6
+
+    if-eqz v6, :dex_next
+
+    invoke-virtual {v6}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v7
+
+    const-string v8, "mFileName"
+
+    invoke-virtual {v7, v8}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v7
+
+    const/4 v8, 0x1
+
+    invoke-virtual {v7, v8}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+
+    invoke-virtual {v7, v6, p0}, Ljava/lang/reflect/Field;->set(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    :dex_next
+    add-int/lit8 v3, v3, 0x1
+
+    goto :dex_loop
+
+    :dex_done
+    const-string v1, " dex=patched;"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :dex_end
+
+    :dex_null
+    const-string v1, " dex=null;"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    :dex_end
+    :try_end_dex
+    .catch Ljava/lang/Throwable; {:try_start_dex .. :try_end_dex} :dex_catch
+
+    goto :pm_start
+
+    :dex_catch
+    move-exception v1
+
+    const-string v2, " dex=FAIL:"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/Throwable;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     # ---------- PackageManager proxy ----------
     :pm_start
@@ -1062,7 +1232,15 @@
 
     new-instance v4, Lremuru/spoof/PMSpoof;
 
-    invoke-direct {v4, v2, p0}, Lremuru/spoof/PMSpoof;-><init>(Ljava/lang/Object;Ljava/lang/String;)V
+    sget-object v5, Lcom/sand/airdroidkids/ProtectedSandApp;->a:Ljava/lang/Object;
+
+    check-cast v5, Lcom/sand/airdroidkids/ProtectedSandApp;
+
+    invoke-virtual {v5}, Lcom/sand/airdroidkids/ProtectedSandApp;->getPackageName()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-direct {v4, v2, p0, v5}, Lremuru/spoof/PMSpoof;-><init>(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;)V
 
     invoke-virtual {v3}, Ljava/lang/Class;->getClassLoader()Ljava/lang/ClassLoader;
 
@@ -1236,7 +1414,7 @@
 
     invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    # ---------- end-to-end self-test: what does getPackageInfo return NOW? ----------
+    # ---------- end-to-end self-test: what do PM queries return NOW? ----------
     :verify_start
     :try_start_verify
     sget-object v2, Lcom/sand/airdroidkids/ProtectedSandApp;->a:Ljava/lang/Object;
@@ -1251,6 +1429,7 @@
 
     move-result-object v4
 
+    # --- GET_SIGNATURES (0x40) -> signatures[0] ---
     const/16 v5, 0x40
 
     invoke-virtual {v3, v4, v5}, Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
@@ -1259,11 +1438,11 @@
 
     iget-object v6, v5, Landroid/content/pm/PackageInfo;->signatures:[Landroid/content/pm/Signature;
 
-    if-eqz v6, :verify_nosig
+    if-eqz v6, :v1_none
 
     array-length v7, v6
 
-    if-eqz v7, :verify_nosig
+    if-eqz v7, :v1_none
 
     const/4 v7, 0x0
 
@@ -1289,7 +1468,7 @@
 
     const/4 v8, 0x1
 
-    invoke-direct {v7, v6, v8}, Ljava/math/BigInteger;-><init>([BI)V
+    invoke-direct {v7, v8, v6}, Ljava/math/BigInteger;-><init>(I[B)V
 
     const/16 v8, 0x10
 
@@ -1297,7 +1476,76 @@
 
     move-result-object v6
 
-    const-string v7, "sig="
+    const-string v7, " sig="
+
+    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :v1_done
+
+    :v1_none
+    const-string v6, " sig=none"
+
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    :v1_done
+    # --- GET_SIGNING_CERTIFICATES (0x08000000) -> signingInfo.apkContentsSigners[0] ---
+    const v5, 0x08000000
+
+    invoke-virtual {v3, v4, v5}, Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Landroid/content/pm/PackageInfo;->getSigningInfo()Landroid/content/pm/SigningInfo;
+
+    move-result-object v6
+
+    if-eqz v6, :v2_none
+
+    invoke-virtual {v6}, Landroid/content/pm/SigningInfo;->getApkContentsSigners()[Landroid/content/pm/Signature;
+
+    move-result-object v6
+
+    if-eqz v6, :v2_none
+
+    array-length v7, v6
+
+    if-eqz v7, :v2_none
+
+    const/4 v7, 0x0
+
+    aget-object v6, v6, v7
+
+    invoke-virtual {v6}, Landroid/content/pm/Signature;->toByteArray()[B
+
+    move-result-object v6
+
+    const-string v7, "SHA-256"
+
+    invoke-static {v7}, Ljava/security/MessageDigest;->getInstance(Ljava/lang/String;)Ljava/security/MessageDigest;
+
+    move-result-object v7
+
+    invoke-virtual {v7, v6}, Ljava/security/MessageDigest;->update([B)V
+
+    invoke-virtual {v7}, Ljava/security/MessageDigest;->digest()[B
+
+    move-result-object v6
+
+    new-instance v7, Ljava/math/BigInteger;
+
+    const/4 v8, 0x1
+
+    invoke-direct {v7, v8, v6}, Ljava/math/BigInteger;-><init>(I[B)V
+
+    const/16 v8, 0x10
+
+    invoke-virtual {v7, v8}, Ljava/math/BigInteger;->toString(I)Ljava/lang/String;
+
+    move-result-object v6
+
+    const-string v7, " sigInfo="
 
     invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1305,8 +1553,8 @@
 
     goto :verify_done
 
-    :verify_nosig
-    const-string v6, "sig=none"
+    :v2_none
+    const-string v6, " sigInfo=none"
 
     invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
