@@ -1,5 +1,10 @@
 # Remuru — AirDroid Kid 1.8.7.0 (reverse-engineering workspace)
 
+> **New here? Read [`docs/GUIDE.md`](docs/GUIDE.md) first** — the complete
+> step-by-step guide: environment setup, finding code, editing rules,
+> building, installing, debugging and troubleshooting. Deep RE findings live
+> in [`docs/RE-NOTES.md`](docs/RE-NOTES.md).
+
 Full decompile of **AirDroidKid-1.8.7.0.apk** (package `com.sand.airdroidkids`,
 versionCode `10807000`, targetSdk 36) into a *modifiable + rebuildable* apktool
 project, plus readable Java sources from jadx.

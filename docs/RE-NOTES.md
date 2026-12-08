@@ -36,6 +36,22 @@ Top-level (non-inner) classes: **27 244** — matches `jadx/` file count.
   runtime values decrypt in `libdexprotector.so`.
 * Entry point class is `com.sand.airdroidkids.ProtectedSandApp`
   (application name in manifest) — typical DexProtector bootstrap.
+* **Launch gate (CONFIRMED root cause of "app won't open" on re-signed
+  builds) — fixed:** `ProtectedSandApp.attachBaseContext()` called private
+  `b()`, which fetched `PackageInfo.signatures` (flag 0x40), SHA-256'd
+  signature[0] and required hex
+  `5f718936b3e83b442dbe4b50ee6e0b0c8e7fea851fb14ce644614f1ba070ce63`
+  (the vendor cert), else threw
+  `RuntimeException("Certificate mismatch. Expecting sha256[…]")` —
+  killing the process before any activity could show. `b()` had exactly one
+  caller and no side effects; body replaced with `return-void`
+  (commit `d3aa365bc`, original body in history). The rest of the boot chain
+  is untouched: `System.loadLibrary("dexprotector")` in `attachBaseContext`
+  and `onCreate → native c()` (string-decryption init) still run.
+  No other self-signature pin exists in app code (only GMS/amap/OAID/AndroidX
+  signature usage, unrelated). `libdexprotector.so` is packed — no readable
+  pin strings; if a *later* gate exists it would be native `c()` (test via
+  logcat after launch works).
 * `classes3–5` are package-renamed to `a/a0/b/c/…` (R8-style) — third-party
   or late-shaded code.
 * No obvious anti-debug flags found in the manifest; keep an eye on
@@ -114,9 +130,13 @@ Top-level (non-inner) classes: **27 244** — matches `jadx/` file count.
 ## Verification results (final)
 
 * `scripts/build.sh` exit 0 → `build/AirDroidKid-1.8.7.0-signed.apk`
-  (91 185 239 bytes vs original 87 711 720 — growth is alignment padding).
+  (91 181 143 bytes after the cert-pin patch — vs original 87 711 720;
+  growth is alignment padding).
 * **Entry parity: 4011/4011 original entries present** (0 missing), plus the
   3 new v1 signature files (`MANIFEST.MF`, `REMURU.SF`, `REMURU.RSA`).
+  (Watch the `.gitignore` `build/` trap: a bare `build/` rule also matches
+  `app/original/META-INF/com/android/**build**/…` and silently drops that
+  injected file from git — rules are now `/build/` + `app/build/`.)
 * All 18 `.so` STORED entries **32768-aligned**; `resources.arsc` STORED;
   `assets/assets.dat` and `libdexprotector.so` byte-identical to original;
   zip integrity OK (`testzip()` → None).
@@ -131,9 +151,12 @@ Top-level (non-inner) classes: **27 244** — matches `jadx/` file count.
 
 ## Remaining test ideas
 
-* install on device/emulator (`adb install -r`), exercise launch + PIN +
-  accessibility flows (DexProtector may detect re-signing — watch for
-  tamper-triggered crashes; `libdexprotector.so` is the place to look).
+* install on device/emulator (`adb install -r` — **uninstall first**, the
+  signer changed), exercise launch + PIN + accessibility flows. The Java
+  cert pin is bypassed; the remaining unknown is DexProtector's native
+  `c()` init in `onCreate` — if the app still dies right after launch,
+  capture `adb logcat -d | grep -E "AndroidRuntime|dexprotector"` and treat
+  `libdexprotector.so` as the next suspect.
 * compare `apktool b` output dex vs original dex (expect semantic, not byte,
   equality — smali re-assembly is deterministic but aapt2/dex layout order
   can differ).
