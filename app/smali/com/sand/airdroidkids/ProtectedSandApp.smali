@@ -778,6 +778,21 @@
 
     invoke-static {v0, v1}, Lcom/sand/airdroidkids/ProtectedSandApp;->writeDiag(Ljava/lang/String;Ljava/lang/String;)V
 
+    # --- register lifecycle logger: records which activity/intent opens us ---
+    :try_start_lc
+    new-instance v0, Lremuru/diag/LifecycleLog;
+
+    invoke-direct {v0}, Lremuru/diag/LifecycleLog;-><init>()V
+
+    invoke-virtual {p0, v0}, Lcom/sand/airdroidkids/ProtectedSandApp;->registerActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V
+    :try_end_lc
+    .catch Ljava/lang/Throwable; {:try_start_lc .. :try_end_lc} :catch_lc
+
+    goto :lc_done
+
+    :catch_lc
+
+    :lc_done
     const-string v0, "onCreate"
 
     const-string v1, "done"
@@ -1490,74 +1505,6 @@
     invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     :v1_done
-    # --- GET_SIGNING_CERTIFICATES (0x08000000) -> signingInfo.apkContentsSigners[0] ---
-    const v5, 0x08000000
-
-    invoke-virtual {v3, v4, v5}, Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
-
-    move-result-object v5
-
-    invoke-virtual {v5}, Landroid/content/pm/PackageInfo;->getSigningInfo()Landroid/content/pm/SigningInfo;
-
-    move-result-object v6
-
-    if-eqz v6, :v2_none
-
-    invoke-virtual {v6}, Landroid/content/pm/SigningInfo;->getApkContentsSigners()[Landroid/content/pm/Signature;
-
-    move-result-object v6
-
-    if-eqz v6, :v2_none
-
-    array-length v7, v6
-
-    if-eqz v7, :v2_none
-
-    const/4 v7, 0x0
-
-    aget-object v6, v6, v7
-
-    invoke-virtual {v6}, Landroid/content/pm/Signature;->toByteArray()[B
-
-    move-result-object v6
-
-    const-string v7, "SHA-256"
-
-    invoke-static {v7}, Ljava/security/MessageDigest;->getInstance(Ljava/lang/String;)Ljava/security/MessageDigest;
-
-    move-result-object v7
-
-    invoke-virtual {v7, v6}, Ljava/security/MessageDigest;->update([B)V
-
-    invoke-virtual {v7}, Ljava/security/MessageDigest;->digest()[B
-
-    move-result-object v6
-
-    new-instance v7, Ljava/math/BigInteger;
-
-    const/4 v8, 0x1
-
-    invoke-direct {v7, v8, v6}, Ljava/math/BigInteger;-><init>(I[B)V
-
-    const/16 v8, 0x10
-
-    invoke-virtual {v7, v8}, Ljava/math/BigInteger;->toString(I)Ljava/lang/String;
-
-    move-result-object v6
-
-    const-string v7, " sigInfo="
-
-    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    goto :verify_done
-
-    :v2_none
-    const-string v6, " sigInfo=none"
-
-    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
     :verify_done
     :try_end_verify
     .catch Ljava/lang/Throwable; {:try_start_verify .. :try_end_verify} :verify_catch

@@ -509,7 +509,98 @@
     .catch Ljava/lang/Throwable; {:try_start_call .. :try_end_call} :throw_other
 
     :try_patch
+    # ---------- installer spoof (DRE queries this during loadLibrary) ----------
+    invoke-virtual {p2}, Ljava/lang/reflect/Method;->getName()Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v3, "InstallerPackageName"
+
+    invoke-virtual {v2, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v4
+
+    if-nez v4, :try_isrc_name
+
+    goto :inst_matched
+
+    :try_isrc_name
+    const-string v3, "InstallSourceInfo"
+
+    invoke-virtual {v2, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v4
+
+    if-eqz v4, :try_ai
+
+    :inst_matched
+    # scope: only rewrite results for OUR package (args[0])
+    if-eqz p3, :ret
+
+    array-length v4, p3
+
+    if-eqz v4, :ret
+
+    const/4 v4, 0x0
+
+    aget-object v4, p3, v4
+
+    instance-of v5, v4, Ljava/lang/String;
+
+    if-eqz v5, :ret
+
+    iget-object v5, p0, Lremuru/spoof/PMSpoof;->pkg:Ljava/lang/String;
+
+    invoke-virtual {v5, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-eqz v4, :ret
+
+    # which one is it?
+    invoke-virtual {p2}, Ljava/lang/reflect/Method;->getName()Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v3, "InstallerPackageName"
+
+    invoke-virtual {v2, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v4
+
+    if-eqz v4, :build_isrc
+
+    const-string v1, "com.sand.airdroidkidsw"
+
+    const-string v2, "RemuruDiag"
+
+    const-string v3, "pm-patch:installer"
+
+    invoke-static {v2, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
+    goto :try_end_patch
+
+    :build_isrc
+    new-instance v5, Landroid/content/pm/InstallSourceInfo;
+
+    const-string v2, "com.sand.airdroidkidsw"
+
+    const/4 v6, 0x0
+
+    invoke-direct {v5, v2, v2, v6}, Landroid/content/pm/InstallSourceInfo;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    move-object v1, v5
+
+    const-string v2, "RemuruDiag"
+
+    const-string v3, "pm-patch:installSource"
+
+    invoke-static {v2, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
+    goto :try_end_patch
+
     # ---------- ApplicationInfo results (getApplicationInfo etc.) ----------
+    :try_ai
     instance-of v2, v1, Landroid/content/pm/ApplicationInfo;
 
     if-eqz v2, :try_pi
