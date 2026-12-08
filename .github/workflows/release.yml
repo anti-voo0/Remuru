@@ -1,7 +1,8 @@
 name: Build & release APK
 
-# Builds the signed APK from the apktool project in app/ and publishes it
-# to the repository's Releases section.
+# Builds the signed APK from the apktool project in app/, verifies it
+# against the ORIGINAL APK (entry parity, signature pin removal, alignment)
+# and publishes it to the repository's Releases section.
 #
 # Triggers
 #   - push of a tag matching v*        -> release named after the tag
@@ -13,6 +14,10 @@ name: Build & release APK
 #   - rebuilt from smali, zip-aligned (.so @ 32768), original META-INF
 #     metadata injected, signed with tools/release.keystore (v2+v3).
 #   - Re-signed app: UNINSTALL any existing AirDroid Kid install first.
+#
+# Verification results are embedded into the release notes so they can be
+# read back via the GitHub API (job logs live on a CDN some sandboxes
+# cannot reach).
 
 on:
   push:
@@ -28,10 +33,10 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up JDK (Temurin)
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
@@ -39,19 +44,78 @@ jobs:
       - name: Build signed APK
         run: ./scripts/build.sh
 
-      - name: Verify artifact
+      - name: Fetch original APK (for parity checks)
         run: |
           set -euo pipefail
-          APK=build/AirDroidKid-1.8.7.0-signed.apk
-          test -f "$APK"
-          ls -la build/
-          # signature check (apksigner verify already ran in build.sh; repeat cheaply)
-          test "$(stat -c%s "$APK")" -gt 80000000
-          # sha256 for release notes
-          sha256sum "$APK" | tee apk.sha256
-          # entry parity vs original APK is not available on the runner
-          # (original lives on branch `main` as 7z parts) - skip; the local
-          # pipeline in docs/GUIDE.md §9.2 covers it.
+          git fetch --depth=1 origin main:refs/remotes/origin/main
+          mkdir -p apk/parts apk/extracted
+          for i in 1 2 3; do
+            git show "origin/main:AirDroidKid-1.8.7.0.7z.00$i" > "apk/parts/AirDroidKid-1.8.7.0.7z.00$i"
+          done
+          cat apk/parts/AirDroidKid-1.8.7.0.7z.00? > apk/AirDroidKid-1.8.7.0.7z
+          pip install --quiet py7zr
+          python3 -c "import py7zr; py7zr.SevenZipFile('apk/AirDroidKid-1.8.7.0.7z').extractall('apk/extracted')"
+          ls -la apk/extracted/
+
+      - name: Deep-verify artifact vs original
+        run: |
+          set -euo pipefail
+          python3 - <<'EOF' | tee verify-block.md
+          import zipfile, hashlib, sys
+
+          orig = zipfile.ZipFile('apk/extracted/AirDroidKid-1.8.7.0.apk')
+          built = zipfile.ZipFile('build/AirDroidKid-1.8.7.0-signed.apk')
+          o, b = set(orig.namelist()), set(built.namelist())
+          missing, extra = sorted(o - b), sorted(b - o)
+          expected_extra = sorted(['META-INF/MANIFEST.MF', 'META-INF/REMURU.SF', 'META-INF/REMURU.RSA'])
+          ok = True
+
+          def check(name, passed, detail=''):
+              global ok
+              ok = ok and passed
+              mark = 'PASS' if passed else 'FAIL'
+              print(f'- [{mark}] {name}' + (f' — {detail}' if detail else ''))
+
+          check('entry parity (every original entry present)',
+                missing == [], f'missing={missing}')
+          check('only expected extras (3 signature files)',
+                extra == expected_extra, f'extra={extra}')
+
+          dex = built.read('classes.dex')
+          check('vendor cert pin removed from classes.dex',
+                b'Certificate mismatch' not in dex and b'5f718936b3e83b442dbe4b50ee6e0b0c8e7fea851fb14ce644614f1ba070ce63' not in dex)
+          check('application class present',
+                b'Lcom/sand/airdroidkids/ProtectedSandApp;' in dex)
+
+          def data_offset(zf, i):
+              # start of file data = local header offset + 30 + name + extra
+              with open(zf.filename, 'rb') as f:
+                  f.seek(i.header_offset)
+                  hdr = f.read(30)
+                  fnlen = int.from_bytes(hdr[26:28], 'little')
+                  exlen = int.from_bytes(hdr[28:30], 'little')
+              return i.header_offset + 30 + fnlen + exlen
+
+          so = [i for i in built.infolist() if i.filename.endswith('.so')]
+          bad_so = [i.filename for i in so
+                    if data_offset(built, i) % 32768 or i.compress_type != zipfile.ZIP_STORED]
+          check('all .so STORED and data 32768-aligned', not bad_so,
+                f'{len(so)} libs, bad={bad_so[:3]}')
+
+          arsc = built.getinfo('resources.arsc')
+          check('resources.arsc STORED', arsc.compress_type == zipfile.ZIP_STORED)
+
+          # critical payload bytes identical to original
+          same = all(orig.read(n) == built.read(n)
+                     for n in ('lib/arm64-v8a/libdexprotector.so', 'assets/assets.dat'))
+          check('libdexprotector.so + assets.dat byte-identical', same)
+
+          sha = hashlib.sha256(open('build/AirDroidKid-1.8.7.0-signed.apk','rb').read()).hexdigest()
+          print(f'\nSHA-256: `{sha}`')
+          print(f'Size: {len(open("build/AirDroidKid-1.8.7.0-signed.apk","rb").read())} bytes')
+          if not ok:
+              sys.exit(1)
+          EOF
 
       - name: Publish GitHub release
         env:
@@ -64,8 +128,6 @@ jobs:
           else
             TAG="build-${{ github.run_number }}"
           fi
-          SHA=$(cut -d' ' -f1 apk.sha256)
-          SIZE=$(stat -c%s "$APK")
           NOTES_FILE=$(mktemp)
           cat > "$NOTES_FILE" <<EOF
           ## AirDroid Kid 1.8.7.0 — remuru build
@@ -79,10 +141,10 @@ jobs:
           - **Launch fix:** vendor certificate pin bypassed in
             \`ProtectedSandApp.b()\` (the app died with
             \`Certificate mismatch\` on any re-signed build — see \`docs/RE-NOTES.md\`)
-          - Entry parity with the original APK: 4011/4011 (+3 signature files)
-          - All \`.so\` 32768-byte aligned; \`apksigner verify\` v2+v3 ✓
+          - Signed with the stable project keystore — uninstall any previous
+            install (Play or older remuru build) before installing
 
-          ### Install (signature differs from Play — uninstall first!)
+          ### Install
           \`\`\`bash
           adb uninstall com.sand.airdroidkids
           adb install -r AirDroidKid-1.8.7.0-signed.apk
@@ -91,8 +153,9 @@ jobs:
           unknown apps" for your file manager), **after uninstalling the
           previous install**.
 
-          - Size: ${SIZE} bytes
-          - SHA-256: \`${SHA}\`
+          ### CI verification (run ${{ github.run_number }})
+          $(cat verify-block.md)
+
           - Build: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
           - Guide: \`docs/GUIDE.md\` in the repository
           EOF
