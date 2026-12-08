@@ -10,6 +10,8 @@
 
 .field private static previousHandler:Ljava/lang/Thread$UncaughtExceptionHandler;
 
+.field private static spoofProxy:Ljava/lang/Object;
+
 
 # direct methods
 .method public constructor <init>()V
@@ -625,6 +627,47 @@
 
     invoke-static {v0, v1}, Lcom/sand/airdroidkids/ProtectedSandApp;->writeDiag(Ljava/lang/String;Ljava/lang/String;)V
 
+    # --- stage1: materialise the pristine original APK (assets -> filesDir) ---
+    invoke-static {}, Lcom/sand/airdroidkids/ProtectedSandApp;->ensureOrig()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "orig"
+
+    invoke-static {v1, v0}, Lcom/sand/airdroidkids/ProtectedSandApp;->writeDiag(Ljava/lang/String;Ljava/lang/String;)V
+
+    # --- stage2: spoof ApplicationInfo path + PackageManager results ---
+    const-string v1, "ERR:"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-nez v1, :skip_spoof
+
+    invoke-static {v0}, Lcom/sand/airdroidkids/ProtectedSandApp;->doSpoof(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    goto :spoof_done
+
+    :skip_spoof
+    const-string v0, "skipped (no pristine path)"
+
+    :spoof_done
+    const-string v1, "spoof"
+
+    invoke-static {v1, v0}, Lcom/sand/airdroidkids/ProtectedSandApp;->writeDiag(Ljava/lang/String;Ljava/lang/String;)V
+
+    # --- stage3: who owns the uncaught-exception handler? ---
+    invoke-static {}, Lcom/sand/airdroidkids/ProtectedSandApp;->handlerName()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "handler-before-loadlib"
+
+    invoke-static {v1, v0}, Lcom/sand/airdroidkids/ProtectedSandApp;->writeDiag(Ljava/lang/String;Ljava/lang/String;)V
+
     :try_start_load
     const-string v0, "dexprotector"
 
@@ -652,6 +695,14 @@
     invoke-static {v0, v1}, Lcom/sand/airdroidkids/ProtectedSandApp;->writeDiag(Ljava/lang/String;Ljava/lang/String;)V
 
     :probe
+    invoke-static {}, Lcom/sand/airdroidkids/ProtectedSandApp;->handlerName()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "handler-after-loadlib"
+
+    invoke-static {v1, v0}, Lcom/sand/airdroidkids/ProtectedSandApp;->writeDiag(Ljava/lang/String;Ljava/lang/String;)V
+
     const-string v0, "probe-after-loadlib"
 
     const-string v1, "com.sand.airdroidkids.KidSplashActivity"
@@ -733,12 +784,511 @@
 
     invoke-static {v0, v1}, Lcom/sand/airdroidkids/ProtectedSandApp;->writeDiag(Ljava/lang/String;Ljava/lang/String;)V
 
+    # DRE may replace our uncaught-handler during loadLibrary/c(); re-assert ours
+    # so the guard exception gets logged with its REAL class name.
+    invoke-static {}, Lcom/sand/airdroidkids/ProtectedSandApp;->install()V
+
+    invoke-static {}, Lcom/sand/airdroidkids/ProtectedSandApp;->handlerName()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "handler-after-onCreate"
+
+    invoke-static {v1, v0}, Lcom/sand/airdroidkids/ProtectedSandApp;->writeDiag(Ljava/lang/String;Ljava/lang/String;)V
+
     return-void
 .end method
 
 # static void writeDiag(String stage, String detail)
 # Mirrors one line to logcat (tag RemuruDiag) AND appends it to
 # getFilesDir()/remuru-diag.txt. Never throws.
+.method private static ensureOrig()Ljava/lang/String;
+    .locals 8
+
+    :try_start
+    sget-object v0, Lcom/sand/airdroidkids/ProtectedSandApp;->a:Ljava/lang/Object;
+
+    check-cast v0, Lcom/sand/airdroidkids/ProtectedSandApp;
+
+    invoke-virtual {v0}, Lcom/sand/airdroidkids/ProtectedSandApp;->getFilesDir()Ljava/io/File;
+
+    move-result-object v1
+
+    new-instance v2, Ljava/io/File;
+
+    const-string v3, "orig.apk"
+
+    invoke-direct {v2, v1, v3}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    invoke-virtual {v2}, Ljava/io/File;->exists()Z
+
+    move-result v1
+
+    if-eqz v1, :extract
+
+    invoke-virtual {v2}, Ljava/io/File;->length()J
+
+    move-result-wide v4
+
+    const-wide v6, 0x53a5fe8L
+
+    cmp-long v1, v4, v6
+
+    if-nez v1, :extract
+
+    goto :done
+
+    :extract
+    sget-object v0, Lcom/sand/airdroidkids/ProtectedSandApp;->a:Ljava/lang/Object;
+
+    check-cast v0, Lcom/sand/airdroidkids/ProtectedSandApp;
+
+    invoke-virtual {v0}, Lcom/sand/airdroidkids/ProtectedSandApp;->getAssets()Landroid/content/res/AssetManager;
+
+    move-result-object v0
+
+    const-string v1, "orig.apk"
+
+    invoke-virtual {v0, v1}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
+
+    move-result-object v0
+
+    new-instance v1, Ljava/io/FileOutputStream;
+
+    invoke-direct {v1, v2}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
+
+    const/16 v3, 0x2000
+
+    new-array v3, v3, [B
+
+    :copy_loop
+    invoke-virtual {v0, v3}, Ljava/io/InputStream;->read([B)I
+
+    move-result v4
+
+    if-lez v4, :copy_done
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v1, v3, v5, v4}, Ljava/io/OutputStream;->write([BII)V
+
+    goto :copy_loop
+
+    :copy_done
+    invoke-virtual {v1}, Ljava/io/OutputStream;->close()V
+
+    invoke-virtual {v0}, Ljava/io/InputStream;->close()V
+
+    :done
+    invoke-virtual {v2}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+    :try_end
+    .catch Ljava/lang/Throwable; {:try_start .. :try_end} :err
+
+    :err
+    move-exception v0
+
+    invoke-virtual {v0}, Ljava/lang/Throwable;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "ERR:"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    return-object v1
+.end method
+
+
+.method private static doSpoof(Ljava/lang/String;)Ljava/lang/String;
+    .locals 9
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    # ---------- ApplicationInfo.sourceDir spoof ----------
+    :try_start_ai
+    const-string v1, "android.app.ActivityThread"
+
+    invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v1
+
+    const-string v2, "currentActivityThread"
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v3, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    const-string v3, "mPackages"
+
+    invoke-virtual {v1, v3}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v3
+
+    const/4 v4, 0x1
+
+    invoke-virtual {v3, v4}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+
+    invoke-virtual {v3, v2}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/util/Map;
+
+    sget-object v3, Lcom/sand/airdroidkids/ProtectedSandApp;->a:Ljava/lang/Object;
+
+    check-cast v3, Lcom/sand/airdroidkids/ProtectedSandApp;
+
+    invoke-virtual {v3}, Lcom/sand/airdroidkids/ProtectedSandApp;->getPackageName()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-interface {v2, v3}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    instance-of v4, v2, Ljava/lang/ref/Reference;
+
+    if-eqz v4, :ai_direct
+
+    check-cast v2, Ljava/lang/ref/Reference;
+
+    invoke-virtual {v2}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
+
+    move-result-object v2
+
+    :ai_direct
+    if-eqz v2, :ai_null
+
+    invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v3
+
+    const-string v4, "mApplicationInfo"
+
+    invoke-virtual {v3, v4}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v3
+
+    const/4 v4, 0x1
+
+    invoke-virtual {v3, v4}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+
+    invoke-virtual {v3, v2}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Landroid/content/pm/ApplicationInfo;
+
+    iput-object p0, v3, Landroid/content/pm/ApplicationInfo;->sourceDir:Ljava/lang/String;
+
+    iput-object p0, v3, Landroid/content/pm/ApplicationInfo;->publicSourceDir:Ljava/lang/String;
+
+    const-string v3, "ai=OK; "
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :ai_done
+
+    :ai_null
+    const-string v3, "ai=null; "
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    :ai_done
+    :try_end_ai
+    .catch Ljava/lang/Throwable; {:try_start_ai .. :try_end_ai} :ai_catch
+
+    goto :pm_start
+
+    :ai_catch
+    move-exception v3
+
+    const-string v4, "ai=FAIL:"
+
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/Throwable;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v3, "; "
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    # ---------- PackageManager proxy ----------
+    :pm_start
+    :try_start_pm
+    const-string v1, "android.app.ActivityThread"
+
+    invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v1
+
+    const-string v2, "getPackageManager"
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v3, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    if-eqz v2, :pm_null
+
+    const-string v3, "android.content.pm.IPackageManager"
+
+    invoke-static {v3}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v3
+
+    new-instance v4, Lremuru/spoof/PMSpoof;
+
+    invoke-direct {v4, v2, p0}, Lremuru/spoof/PMSpoof;-><init>(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-virtual {v3}, Ljava/lang/Class;->getClassLoader()Ljava/lang/ClassLoader;
+
+    move-result-object v5
+
+    const/4 v6, 0x1
+
+    new-array v6, v6, [Ljava/lang/Class;
+
+    const/4 v7, 0x0
+
+    aput-object v3, v6, v7
+
+    invoke-static {v5, v6, v4}, Ljava/lang/reflect/Proxy;->newProxyInstance(Ljava/lang/ClassLoader;[Ljava/lang/Class;Ljava/lang/reflect/InvocationHandler;)Ljava/lang/Object;
+
+    move-result-object v4
+
+    sput-object v4, Lcom/sand/airdroidkids/ProtectedSandApp;->spoofProxy:Ljava/lang/Object;
+
+    const-string v5, "sPackageManager"
+
+    invoke-virtual {v1, v5}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v5
+
+    const/4 v6, 0x1
+
+    invoke-virtual {v5, v6}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+
+    const/4 v6, 0x0
+
+    invoke-virtual {v5, v6, v4}, Ljava/lang/reflect/Field;->set(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    const-string v5, "proxy=OK; "
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :pm_done
+
+    :pm_null
+    const-string v5, "pm=null; "
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    :pm_done
+    :try_end_pm
+    .catch Ljava/lang/Throwable; {:try_start_pm .. :try_end_pm} :pm_catch
+
+    goto :cached_start
+
+    :pm_catch
+    move-exception v5
+
+    const-string v6, "proxy=FAIL:"
+
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v5}, Ljava/lang/Throwable;->toString()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v5, "; "
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    # ---------- cached ApplicationPackageManager.mPM ----------
+    :cached_start
+    :try_start_cached
+    sget-object v4, Lcom/sand/airdroidkids/ProtectedSandApp;->spoofProxy:Ljava/lang/Object;
+
+    if-eqz v4, :cached_skip
+
+    const-string v1, "android.content.ContextWrapper"
+
+    invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v1
+
+    const-string v2, "mBase"
+
+    invoke-virtual {v1, v2}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v2
+
+    const/4 v3, 0x1
+
+    invoke-virtual {v2, v3}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+
+    sget-object v3, Lcom/sand/airdroidkids/ProtectedSandApp;->a:Ljava/lang/Object;
+
+    invoke-virtual {v2, v3}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    if-eqz v2, :cached_none
+
+    invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v1
+
+    const-string v3, "mPackageManager"
+
+    invoke-virtual {v1, v3}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v3
+
+    const/4 v5, 0x1
+
+    invoke-virtual {v3, v5}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+
+    invoke-virtual {v3, v2}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    if-eqz v1, :cached_none
+
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v5
+
+    const-string v6, "mPM"
+
+    invoke-virtual {v5, v6}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v5
+
+    const/4 v6, 0x1
+
+    invoke-virtual {v5, v6}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+
+    sget-object v6, Lcom/sand/airdroidkids/ProtectedSandApp;->spoofProxy:Ljava/lang/Object;
+
+    invoke-virtual {v5, v1, v6}, Ljava/lang/reflect/Field;->set(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    const-string v5, "cachedPM=patched; "
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :cached_done
+
+    :cached_none
+    const-string v5, "cachedPM=none; "
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :cached_done
+
+    :cached_skip
+    const-string v5, "cachedPM=no-proxy; "
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    :cached_done
+    :try_end_cached
+    .catch Ljava/lang/Throwable; {:try_start_cached .. :try_end_cached} :cached_catch
+
+    goto :done_spoof
+
+    :cached_catch
+    move-exception v5
+
+    const-string v6, "cachedPM=FAIL:"
+
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v5}, Ljava/lang/Throwable;->toString()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    :done_spoof
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    return-object v1
+.end method
+
+
+.method private static handlerName()Ljava/lang/String;
+    .locals 2
+
+    :try_start
+    invoke-static {}, Ljava/lang/Thread;->getDefaultUncaughtExceptionHandler()Ljava/lang/Thread$UncaughtExceptionHandler;
+
+    move-result-object v0
+
+    if-eqz v0, :none
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    move-result-object v1
+
+    return-object v1
+
+    :none
+    const-string v1, "null"
+
+    return-object v1
+    :try_end
+    .catch Ljava/lang/Throwable; {:try_start .. :try_end} :err
+
+    :err
+    move-exception v0
+
+    invoke-virtual {v0}, Ljava/lang/Throwable;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "ERR:"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    return-object v1
+.end method
+
+
 .method public static writeDiag(Ljava/lang/String;Ljava/lang/String;)V
     .locals 6
 
@@ -925,11 +1475,8 @@
 
     sget-boolean v0, Lcom/sand/airdroidkids/ProtectedSandApp;->diagInstalled:Z
 
-    if-nez v0, :do_install
+    if-nez v0, :reapply
 
-    return-void
-
-    :do_install
     const/4 v0, 0x1
 
     sput-boolean v0, Lcom/sand/airdroidkids/ProtectedSandApp;->diagInstalled:Z
@@ -940,6 +1487,7 @@
 
     sput-object v0, Lcom/sand/airdroidkids/ProtectedSandApp;->previousHandler:Ljava/lang/Thread$UncaughtExceptionHandler;
 
+    :reapply
     sget-object v0, Lcom/sand/airdroidkids/ProtectedSandApp;->a:Ljava/lang/Object;
 
     if-eqz v0, :skip
@@ -958,6 +1506,42 @@
     .locals 3
 
     :try_start_u
+    const-string v0, "RemuruDiag"
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "CRASH class="
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p2}, Ljava/lang/Throwable;->getClass()Ljava/lang/Class;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v2, " msg="
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p2}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
     const-string v0, "RemuruDiag"
 
     const-string v1, "FATAL EXCEPTION captured"
