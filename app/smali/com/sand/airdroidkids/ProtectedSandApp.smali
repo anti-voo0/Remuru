@@ -630,7 +630,7 @@
 
     invoke-static {v0}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V
     :try_end_load
-    .catch Ljava/lang/UnsatisfiedLinkError; {:try_start_load .. :try_end_load} :catch_load
+    .catch Ljava/lang/Throwable; {:try_start_load .. :try_end_load} :catch_load
 
     const-string v0, "attach"
 
@@ -638,14 +638,25 @@
 
     invoke-static {v0, v1}, Lcom/sand/airdroidkids/ProtectedSandApp;->writeDiag(Ljava/lang/String;Ljava/lang/String;)V
 
-    goto :done
+    goto :probe
 
     :catch_load
     move-exception v2
 
-    const-string v0, "attach"
+    const-string v0, "attach: loadLibrary THREW"
 
     invoke-static {v2}, Landroid/util/Log;->getStackTraceString(Ljava/lang/Throwable;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Lcom/sand/airdroidkids/ProtectedSandApp;->writeDiag(Ljava/lang/String;Ljava/lang/String;)V
+
+    :probe
+    const-string v0, "probe-after-loadlib"
+
+    const-string v1, "com.sand.airdroidkids.KidSplashActivity"
+
+    invoke-static {v1}, Lcom/sand/airdroidkids/ProtectedSandApp;->probe(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
