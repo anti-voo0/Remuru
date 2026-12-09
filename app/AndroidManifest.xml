@@ -107,7 +107,6 @@
                 <data android:pathPrefix="/kid_activate"/>
             </intent-filter>
         </activity>
-        <activity android:exported="true" android:label="Remuru Diagnostics" android:name="remuru.diag.RemuruDiagActivity" android:theme="@android:style/Theme.DeviceDefault.Light"/>
         <activity-alias android:enabled="@bool/hide_app_icon_value" android:exported="true" android:icon="@drawable/kid_ic_launcher" android:label="@string/kid_app_name" android:name="com.sand.airdroidkids.KidSplashActivity_alias" android:roundIcon="@drawable/kid_ic_launcher_round" android:targetActivity="com.sand.airdroidkids.KidSplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>

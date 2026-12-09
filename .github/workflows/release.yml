@@ -67,7 +67,7 @@ jobs:
           built = zipfile.ZipFile('build/AirDroidKid-1.8.7.0-signed.apk')
           o, b = set(orig.namelist()), set(built.namelist())
           missing, extra = sorted(o - b), sorted(b - o)
-          expected_extra = sorted(['META-INF/MANIFEST.MF', 'META-INF/REMURU.SF', 'META-INF/REMURU.RSA', 'assets/orig.apk'])
+          expected_extra = sorted(['META-INF/MANIFEST.MF', 'META-INF/REMURU.SF', 'META-INF/REMURU.RSA'])
           ok = True
 
           def check(name, passed, detail=''):
@@ -78,7 +78,7 @@ jobs:
 
           check('entry parity (every original entry present)',
                 missing == [], f'missing={missing}')
-          check('only expected extras (signature files + embedded original APK)',
+          check('only expected extras (signature files)',
                 extra == expected_extra, f'extra={extra}')
 
           dex = built.read('classes.dex')
