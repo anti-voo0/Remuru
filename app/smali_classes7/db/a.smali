@@ -1958,43 +1958,67 @@
         }
     .end annotation
 
-    .prologue
-    .line 1
+    # Never expose the real android_id: it survives uninstall+reinstall
+    # (same signing key + user) and lets the server recognise an old device.
+    # Use the install-scoped store instead (wiped on uninstall -> new phone).
     const-string v0, ""
 
-    .line 3
     :try_start_0
-    sget-object v1, Lcom/sand/Utils/a;->d:Landroid/content/ContentResolver;
+    const-string v1, "AndroidID"
+    const-string v2, ""
 
-    .line 5
-    const-string v2, "android_id"
+    invoke-static {v1, v2}, Lcom/sand/Utils/a;->o(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 7
-    invoke-static {v1, v2}, Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
-
-    .line 10
     move-result-object v1
+
+    check-cast v1, Ljava/lang/String;
+
+    invoke-static {v1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v2
+
+    if-nez v2, :gen_id
+
+    return-object v1
+
+    :gen_id
+    invoke-static {}, Ljava/util/UUID;->randomUUID()Ljava/util/UUID;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/util/UUID;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "-"
+
+    invoke-virtual {v1, v2, v0}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    const/16 v0, 0x10
+
+    invoke-virtual {v1, v2, v0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "AndroidID"
+
+    invoke-static {v1, v0}, Lcom/sand/Utils/a;->z(Ljava/lang/String;Ljava/lang/Object;)Z
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 11
-    if-nez v1, :cond_0
-
-    .line 13
     return-object v0
 
-    .line 14
-    :cond_0
-    return-object v1
-
-    .line 15
     :catch_0
     move-exception v1
 
-    .line 16
     invoke-static {v1}, Lfb/b;->b(Ljava/lang/Object;)V
 
-    .line 19
+    const-string v0, ""
+
     return-object v0
 .end method
 

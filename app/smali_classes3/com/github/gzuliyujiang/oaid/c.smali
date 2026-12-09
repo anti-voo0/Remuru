@@ -169,73 +169,18 @@
 .end method
 
 .method public static d(Landroid/content/Context;)Ljava/lang/String;
-    .locals 2
+    .locals 1
     .annotation build Landroid/annotation/SuppressLint;
         value = {
             "HardwareIds"
         }
     .end annotation
 
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x0
-        }
-        names = {
-            "context"
-        }
-    .end annotation
-
-    .prologue
-    .line 1
+    # Never expose the real android_id (reinstall-stable, per-user):
+    # return empty so callers fall back to the install-scoped uuid,
+    # exactly like the bogus-device (9774d56d...) path below did.
     const-string v0, ""
 
-    .line 3
-    if-nez p0, :cond_0
-
-    .line 5
-    return-object v0
-
-    .line 6
-    :cond_0
-    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
-
-    .line 9
-    move-result-object p0
-
-    .line 10
-    const-string v1, "android_id"
-
-    .line 12
-    invoke-static {p0, v1}, Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
-
-    .line 15
-    move-result-object p0
-
-    .line 16
-    if-eqz p0, :cond_2
-
-    .line 18
-    const-string v1, "9774d56d682e549c"
-
-    .line 20
-    invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    .line 23
-    move-result v1
-
-    .line 24
-    if-eqz v1, :cond_1
-
-    .line 26
-    goto :goto_0
-
-    .line 27
-    :cond_1
-    return-object p0
-
-    .line 28
-    :cond_2
-    :goto_0
     return-object v0
 .end method
 

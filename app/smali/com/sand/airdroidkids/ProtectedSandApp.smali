@@ -613,9 +613,74 @@
 # protected void attachBaseContext(Context)
 # RE-diag: record pin bypass, install crash handler, guard loadLibrary.
 .method protected attachBaseContext(Landroid/content/Context;)V
-    .locals 3
+    .locals 8
 
     invoke-super {p0, p1}, Landroid/app/Application;->attachBaseContext(Landroid/content/Context;)V
+
+    # --- fresh-identity: wipe the device-GUID stores once per install ---
+    # The stock app persists its device uuid to Settings.System("GUID_uuid"),
+    # /sdcard/Android/.GUID_uuid and SharedPreferences("GUID"/"uuid") so a
+    # reinstall recovers the old identity (and the old server session).
+    # First run after install: clear all three, so every install behaves
+    # like a brand-new phone. Marker lives in its own prefs file so it dies
+    # with the install (uninstall/clear-data -> fresh again).
+    :try_start_fi
+    const-string v0, "remuru"
+    const/4 v1, 0x0
+    invoke-virtual {p1, v0, v1}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+    move-result-object v2
+    const-string v0, "fresh_done"
+    invoke-interface {v2, v0}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
+    move-result v3
+    if-nez v3, :fi_after
+    invoke-static {p1}, Landroid/provider/Settings$System;->canWrite(Landroid/content/Context;)Z
+    move-result v3
+    if-eqz v3, :fi_file
+    invoke-virtual {p1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+    move-result-object v3
+    const-string v4, "GUID_uuid"
+    const-string v5, ""
+    invoke-static {v3, v4, v5}, Landroid/provider/Settings$System;->putString(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Z
+    :fi_file
+    invoke-static {}, Landroid/os/Environment;->getExternalStorageDirectory()Ljava/io/File;
+    move-result-object v3
+    new-instance v4, Ljava/io/File;
+    const-string v5, "Android/.GUID_uuid"
+    invoke-direct {v4, v3, v5}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+    invoke-virtual {v4}, Ljava/io/File;->exists()Z
+    move-result v3
+    if-eqz v3, :fi_prefs
+    invoke-virtual {v4}, Ljava/io/File;->delete()Z
+    :fi_prefs
+    const-string v0, "GUID"
+    const/4 v1, 0x0
+    invoke-virtual {p1, v0, v1}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+    move-result-object v4
+    invoke-interface {v4}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+    move-result-object v4
+    const-string v0, "uuid"
+    invoke-interface {v4, v0}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+    invoke-interface {v4}, Landroid/content/SharedPreferences$Editor;->apply()V
+    invoke-interface {v2}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+    move-result-object v4
+    const-string v0, "fresh_done"
+    const/4 v3, 0x1
+    invoke-interface {v4, v0, v3}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
+    invoke-interface {v4}, Landroid/content/SharedPreferences$Editor;->apply()V
+    const-string v0, "fresh-identity"
+    const-string v1, "wiped (new device id active)"
+    invoke-static {v0, v1}, Lcom/sand/airdroidkids/ProtectedSandApp;->writeDiag(Ljava/lang/String;Ljava/lang/String;)V
+    goto :fi_after
+    :try_end_fi
+    .catch Ljava/lang/Throwable; {:try_start_fi .. :try_end_fi} :fi_catch
+    goto :fi_after
+    :fi_catch
+    move-exception v6
+    const-string v0, "fresh-identity"
+    invoke-static {v6}, Landroid/util/Log;->getStackTraceString(Ljava/lang/Throwable;)Ljava/lang/String;
+    move-result-object v1
+    invoke-static {v0, v1}, Lcom/sand/airdroidkids/ProtectedSandApp;->writeDiag(Ljava/lang/String;Ljava/lang/String;)V
+    :fi_after
 
     invoke-static {}, Lcom/sand/airdroidkids/ProtectedSandApp;->install()V
 
